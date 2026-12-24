@@ -142,17 +142,17 @@ Development build 0.1.0 is available for inspecting the implemented local workfl
 
 **Evaluation path:** run the synthetic demo → inspect the assumptions, report and diff → evaluate supported local inputs → scope the missing integration and acceptance work.
 
-[Download development build 0.1.0](https://github.com/emanuelgm1998-byte/aws-intelligent-finops/releases/tag/v0.1.0-development) · [Commercial scope](PRODUCT.md) · [Dependency inventory](docs/DEPENDENCIES.md)
+[Download development build 0.1.0](https://github.com/griffin-it-consulting/aws-intelligent-finops/releases/tag/v0.1.0-development) · [Commercial scope](PRODUCT.md) · [Dependency inventory](docs/DEPENDENCIES.md)
 
 The ZIP includes a per-file SHA-256 manifest and outer checksum, excluding credentials, local data, state and caches. Rebuild the frontend after extraction. Release assets are versioned snapshots. Commercial rights remain an owner decision; third-party dependencies retain their own licenses.
 
 To scope an engagement, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with your intended use, existing environment and acceptance requirements. Licensing, implementation, pricing and support are agreed separately; no managed service or SLA is included by this repository.
 
-[Compare the other portfolio solutions](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.md)
+[Compare the other portfolio solutions](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
 
 ## Author and credentials
 
-**Emanuel Gonzalez Michea** · [GitHub](https://github.com/emanuelgm1998-byte) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel Gonzalez Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
 Select a badge to verify the credential on Credly.
 

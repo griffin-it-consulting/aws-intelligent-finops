@@ -37,4 +37,4 @@ Licensing, implementation, operating costs and support terms require agreement. 
 
 [Discuss the scope with Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and identify the infrastructure change, available cost evidence and decision owner. Keep secrets and customer infrastructure records out of public channels.
 
-[Compare portfolio solutions](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.md)
+[Compare portfolio solutions](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)

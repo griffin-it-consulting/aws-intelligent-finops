@@ -37,4 +37,4 @@ Licencia, implementación, costos operativos y soporte requieren acuerdo. La dis
 
 [Conversar con Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) indicando cambio de infraestructura, evidencia de costos disponible y responsable de la decisión. Mantener secretos y datos de infraestructura de clientes fuera de canales públicos.
 
-[Comparar soluciones del portafolio](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.es.md)
+[Comparar soluciones del portafolio](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
