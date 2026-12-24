@@ -18,6 +18,30 @@ A local-first foundation for turning infrastructure configuration and financial 
 
 The local demonstration is implemented. The complete commercial specification and cloud runtime remain under engineering. [Implementation status](IMPLEMENTATION-STATUS.md) · [Validation](VALIDATION.md)
 
+![Independent local dashboard with synthetic data](assets/dashboard.png)
+
+<div align="center"><sub>Local preview with synthetic data. The project's own interface, not the AWS Management Console.</sub></div>
+
+## Quick start
+
+Requires Python 3.10+, Node.js and npm. From the repository root:
+
+**PowerShell**
+
+~~~powershell
+.\scripts\install.ps1
+.\.venv\Scripts\python.exe -m finops_platform dashboard
+~~~
+
+**Bash**
+
+~~~bash
+bash scripts/install.sh
+.venv/bin/python -m finops_platform dashboard
+~~~
+
+Open http://127.0.0.1:8790 and stop with Ctrl+C. The full installation has been validated on Windows; the Linux installer remains untested. The demo produces JSON/HTML reports and a proposal in .local/demo.
+
 ## Business value
 
 For cloud engineers, FinOps practitioners and consultants reviewing the financial case for an infrastructure change. The local engine connects supplied Terraform and financial inputs to explicit assumptions, scenario calculations and reviewable HCL proposals.
@@ -61,8 +85,6 @@ Prices in the demonstration are synthetic. Declared-dimension coverage is not co
 
 ## Platform dashboard — local preview
 
-![Independent local dashboard with synthetic data](assets/dashboard.png)
-
 This is the project's own interface, **not the AWS Management Console**. The independent project is not affiliated with or endorsed by AWS.
 
 Seven connected views cover overview, Terraform analysis, opportunities, forecasts/anomalies, proposals, ROI and reports. Figures come from the Python engine. The current UI is a read-only preview; CLI and Python services accept other local inputs.
@@ -79,27 +101,10 @@ The profile selector is implemented; differentiated commercial feature tiers rem
 
 [Configuration schema](config/schema.json) · [Profile files](profiles/) · [Resource coverage](docs/RESOURCE-COVERAGE.md)
 
-## Quick start
-
-Requires Python 3.10+, Node.js and npm. From the repository root:
-
-**PowerShell**
-
-~~~powershell
-.\scripts\install.ps1
-.\.venv\Scripts\python.exe -m finops_platform dashboard
-~~~
-
-**Bash**
-
-~~~bash
-bash scripts/install.sh
-.venv/bin/python -m finops_platform dashboard
-~~~
-
-Open http://127.0.0.1:8790 and stop with Ctrl+C. The full installation has been validated on Windows; the Linux installer remains untested. The demo produces JSON/HTML reports and a proposal in .local/demo.
-
 ## Configuration and analysis
+
+<details>
+<summary><b>Show the commands</b></summary>
 
 Run these commands using the installed virtual environment's Python:
 
@@ -115,17 +120,7 @@ python -m finops_platform package
 
 Starter, Professional and Enterprise currently select metadata within the shared local core. They do not represent completed commercial feature tiers. Cloud operations and paid APIs remain blocked. Existing configuration is not overwritten.
 
-## Repository map
-
-| Path | Purpose |
-|---|---|
-| [finops_platform](finops_platform/) | Financial services, analysis, proposals, CLI and local server |
-| [dashboard/frontend](dashboard/frontend/) | React, TypeScript, Vite and responsive styles |
-| [terraform](terraform/) | Seven component roots, reusable storage and mock tests |
-| [config](config/) / [profiles](profiles/) | Strict configuration and resource mapping |
-| [examples](examples/) / [tests](tests/) | Synthetic Terraform and behavioral tests |
-| [scripts](scripts/) | Installation and credential-isolated Terraform checks |
-| [docs](docs/) | Coverage and operating boundaries |
+</details>
 
 ## Security and assurance
 
@@ -137,7 +132,33 @@ The recorded development validation passed **44 Python tests**, Ruff, TypeScript
 
 Cloud API/identity/processing, complete catalogs, advanced optimization, policy/scanner integrations and remaining acceptance scenarios are pending. No live AWS validation or production certification is claimed. [Security](SECURITY.md) · [Delivery status](IMPLEMENTATION-STATUS.md)
 
+## Repository map
+
+<details>
+<summary><b>Show the folders</b></summary>
+
+| Path | Purpose |
+|---|---|
+| [finops_platform](finops_platform/) | Financial services, analysis, proposals, CLI and local server |
+| [dashboard/frontend](dashboard/frontend/) | React, TypeScript, Vite and responsive styles |
+| [terraform](terraform/) | Seven component roots, reusable storage and mock tests |
+| [config](config/) / [profiles](profiles/) | Strict configuration and resource mapping |
+| [examples](examples/) / [tests](tests/) | Synthetic Terraform and behavioral tests |
+| [scripts](scripts/) | Installation and credential-isolated Terraform checks |
+| [docs](docs/) | Coverage and operating boundaries |
+
+</details>
+
 ## Delivery and commercial enquiries
+
+[Download development build 0.1.0](https://github.com/griffin-it-consulting/aws-intelligent-finops/releases/tag/v0.1.0-development) · [Commercial scope](PRODUCT.md) · [Dependency inventory](docs/DEPENDENCIES.md)
+
+To scope an engagement, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with your intended use, existing environment and acceptance requirements. Licensing, implementation, pricing and support are agreed separately; no managed service or SLA is included by this repository.
+
+[Compare the other portfolio solutions](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
+
+<details>
+<summary><b>What is included and what remains to be agreed</b></summary>
 
 Development build 0.1.0 is available for inspecting the implemented local workflow and defining a further engineering engagement. It is not the target commercial 1.0.0 release.
 
@@ -150,13 +171,9 @@ Development build 0.1.0 is available for inspecting the implemented local workfl
 
 **Evaluation path:** run the synthetic demo → inspect the assumptions, report and diff → evaluate supported local inputs → scope the missing integration and acceptance work.
 
-[Download development build 0.1.0](https://github.com/griffin-it-consulting/aws-intelligent-finops/releases/tag/v0.1.0-development) · [Commercial scope](PRODUCT.md) · [Dependency inventory](docs/DEPENDENCIES.md)
-
 The ZIP includes a per-file SHA-256 manifest and outer checksum, excluding credentials, local data, state and caches. Rebuild the frontend after extraction. Release assets are versioned snapshots. Commercial rights remain an owner decision; third-party dependencies retain their own licenses.
 
-To scope an engagement, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with your intended use, existing environment and acceptance requirements. Licensing, implementation, pricing and support are agreed separately; no managed service or SLA is included by this repository.
-
-[Compare the other portfolio solutions](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
+</details>
 
 ## Author and credentials
 

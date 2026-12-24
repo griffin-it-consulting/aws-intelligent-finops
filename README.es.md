@@ -18,6 +18,30 @@ Base de análisis local para convertir configuración de infraestructura y evide
 
 **Estado de entrega:** demostración local implementada. La especificación comercial completa y la aplicación cloud siguen en desarrollo. [Estado de implementación](IMPLEMENTATION-STATUS.md) · [Validación](VALIDATION.md)
 
+![Dashboard independiente con datos sintéticos calculados localmente](assets/dashboard.png)
+
+<div align="center"><sub>Vista local con datos sintéticos. Interfaz propia del proyecto, no la consola de AWS.</sub></div>
+
+## Inicio rápido
+
+Requiere Python 3.10+, Node.js y npm, desde la raíz del repositorio.
+
+**PowerShell**
+
+```powershell
+.\scripts\install.ps1
+.\.venv\Scripts\python.exe -m finops_platform dashboard
+```
+
+**Bash**
+
+```bash
+bash scripts/install.sh
+.venv/bin/python -m finops_platform dashboard
+```
+
+Abre `http://127.0.0.1:8790` y detén con Ctrl+C. La demo genera reportes JSON/HTML y una propuesta en `.local/demo`. La instalación completa se verificó en Windows; el instalador Linux permanece sin probar.
+
 ## Valor para el negocio
 
 Para ingenieros cloud, profesionales FinOps y consultores que revisan la justificación financiera de un cambio de infraestructura.
@@ -63,8 +87,6 @@ La cobertura de dimensiones declaradas no equivale a cobertura completa de una f
 
 ## Dashboard propio — vista previa local
 
-![Dashboard independiente con datos sintéticos calculados localmente](assets/dashboard.png)
-
 **Es la interfaz del proyecto, no la AWS Management Console.** El proyecto es independiente y no está afiliado ni avalado por AWS.
 
 Siete vistas cubren resumen, Terraform, oportunidades, proyecciones/anomalías, propuestas, ROI y reportes. Los valores provienen del motor Python. La interfaz actual es una vista previa de solo lectura; CLI y servicios Python admiten otras entradas locales.
@@ -81,27 +103,10 @@ El selector está implementado; los niveles comerciales diferenciados siguen pen
 
 [Esquema](config/schema.json) · [Perfiles](profiles/) · [Cobertura](docs/RESOURCE-COVERAGE.md)
 
-## Inicio rápido
-
-Requiere Python 3.10+, Node.js y npm, desde la raíz del repositorio.
-
-**PowerShell**
-
-```powershell
-.\scripts\install.ps1
-.\.venv\Scripts\python.exe -m finops_platform dashboard
-```
-
-**Bash**
-
-```bash
-bash scripts/install.sh
-.venv/bin/python -m finops_platform dashboard
-```
-
-Abre `http://127.0.0.1:8790` y detén con Ctrl+C. La demo genera reportes JSON/HTML y una propuesta en `.local/demo`. La instalación completa se verificó en Windows; el instalador Linux permanece sin probar.
-
 ## Configuración y análisis
+
+<details>
+<summary><b>Ver los comandos</b></summary>
 
 Con el entorno virtual activo, o usando la ruta a su ejecutable Python:
 
@@ -117,6 +122,8 @@ python -m finops_platform package
 
 Los comandos de configuración no sobrescriben archivos existentes. Las operaciones cloud y las APIs de pago están bloqueadas.
 
+</details>
+
 ## Seguridad y validación
 
 **En cada cambio:** GitHub Actions ejecuta 47 pruebas Python, Ruff, la compilación del dashboard, la demo y planes simulados de siete raíces Terraform. [Ver los resultados](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/workflows/local-validation.yml)
@@ -131,6 +138,9 @@ Quedan pendientes API/identidad/procesamiento cloud, catálogos completos, optim
 
 ## Mapa del repositorio
 
+<details>
+<summary><b>Ver las carpetas</b></summary>
+
 | Ruta | Contenido |
 | --- | --- |
 | [finops_platform](finops_platform/) | Análisis, finanzas, propuestas, CLI y servidor local |
@@ -140,7 +150,18 @@ Quedan pendientes API/identidad/procesamiento cloud, catálogos completos, optim
 | [examples](examples/) / [tests](tests/) | Datos sintéticos y pruebas de comportamiento |
 | [scripts](scripts/) / [docs](docs/) | Instalación, comprobaciones y límites |
 
+</details>
+
 ## Entrega y consultas comerciales
+
+[Descargar desarrollo 0.1.0](https://github.com/griffin-it-consulting/aws-intelligent-finops/releases/tag/v0.1.0-development) · [Alcance comercial](PRODUCT.md) · [Dependencias](docs/DEPENDENCIES.md)
+
+Para definir un proyecto, [contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica el uso previsto, tu entorno actual y los criterios de aceptación. Licencia, implementación, precio y soporte se acuerdan por separado. El repositorio no incluye un servicio gestionado ni un SLA.
+
+[Comparar con las otras soluciones del portafolio](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
+
+<details>
+<summary><b>Qué incluye y qué falta acordar</b></summary>
 
 La edición 0.1.0 permite inspeccionar el flujo local y definir una siguiente etapa de ingeniería. No es la versión comercial objetivo 1.0.0.
 
@@ -153,13 +174,9 @@ La edición 0.1.0 permite inspeccionar el flujo local y definir una siguiente et
 
 **Ruta de evaluación:** ejecutar demo → revisar supuestos, reporte y diff → evaluar entradas locales compatibles → acordar integración y pruebas pendientes.
 
-[Descargar desarrollo 0.1.0](https://github.com/griffin-it-consulting/aws-intelligent-finops/releases/tag/v0.1.0-development) · [Alcance comercial](PRODUCT.md) · [Dependencias](docs/DEPENDENCIES.md)
-
 El ZIP incluye manifiesto SHA-256 y checksum externo; excluye credenciales, datos locales, estado y cachés. El frontend se recompila después de extraerlo. Cada release conserva su versión fija. Los derechos comerciales requieren acuerdo con el propietario; las dependencias mantienen sus licencias.
 
-Para definir un proyecto, [contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica el uso previsto, tu entorno actual y los criterios de aceptación. Licencia, implementación, precio y soporte se acuerdan por separado. El repositorio no incluye un servicio gestionado ni un SLA.
-
-[Comparar con las otras soluciones del portafolio](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
+</details>
 
 ## Autor y credenciales
 
