@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://github.com/griffin-it-consulting"><img src="assets/griffin-mark.png" alt="Griffin IT Consulting" width="60"></a>
+<a href="https://github.com/griffin-it-consulting"><img src="assets/banner.es.png" alt="AWS Intelligent FinOps &amp; Terraform Optimizer" width="100%"></a>
 
 # AWS Intelligent FinOps & Terraform Optimizer
 
