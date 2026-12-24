@@ -1,16 +1,22 @@
-![AWS Intelligent FinOps & Terraform Optimizer](assets/banner.png)
+<div align="center">
+
+<a href="https://github.com/griffin-it-consulting"><img src="assets/griffin-mark.png" alt="Griffin IT Consulting" width="60"></a>
 
 # AWS Intelligent FinOps & Terraform Optimizer
 
 **Compara cambios de Terraform según sus costos, plazos de recuperación y criterios de reparto.**
 
-Arquitectura V2 · Serie 06/07 · Desarrollo 0.1.0 · Objetivo 1.0.0 · [English](README.md)
+[![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/workflows/local-validation.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/workflows/local-validation.yml)
+
+Serie de arquitectura AWS 06/07 &nbsp;·&nbsp; Arquitectura V2 &nbsp;·&nbsp; Desarrollo 0.1.0 &nbsp;·&nbsp; Objetivo 1.0.0 &nbsp;·&nbsp; [English](README.md)
+
+[Arquitectura](#arquitectura) &nbsp;·&nbsp; [Vista local](#dashboard-propio--vista-previa-local) &nbsp;·&nbsp; [Inicio rápido](#inicio-rápido) &nbsp;·&nbsp; [Consultas comerciales](#entrega-y-consultas-comerciales)
+
+</div>
 
 Base de análisis local para convertir configuración de infraestructura y evidencia financiera en propuestas de optimización revisables. Inspecciona Terraform, estima dimensiones declaradas de costo, compara escenarios y exporta cambios HCL sin conectarse a AWS.
 
 **Estado de entrega:** demostración local implementada. La especificación comercial completa y la aplicación cloud siguen en desarrollo. [Estado de implementación](IMPLEMENTATION-STATUS.md) · [Validación](VALIDATION.md)
-
-[Arquitectura](#arquitectura) · [Vista local](#dashboard-propio--vista-previa-local) · [Inicio rápido](#inicio-rápido) · [Consultas comerciales](#entrega-y-consultas-comerciales)
 
 ## Valor para el negocio
 
@@ -93,7 +99,7 @@ bash scripts/install.sh
 .venv/bin/python -m finops_platform dashboard
 ```
 
-Abre `http://127.0.0.1:8790` y detén con Ctrl+C. La demo genera reportes JSON/HTML y una propuesta en `.local/demo`. Windows es la plataforma verificada; Linux nativo permanece sin probar.
+Abre `http://127.0.0.1:8790` y detén con Ctrl+C. La demo genera reportes JSON/HTML y una propuesta en `.local/demo`. La instalación completa se verificó en Windows; el instalador Linux permanece sin probar.
 
 ## Configuración y análisis
 
@@ -112,6 +118,8 @@ python -m finops_platform package
 Los comandos de configuración no sobrescriben archivos existentes. Las operaciones cloud y las APIs de pago están bloqueadas.
 
 ## Seguridad y validación
+
+**En cada cambio:** GitHub Actions ejecuta 47 pruebas Python, Ruff, la compilación del dashboard, la demo y planes simulados de siete raíces Terraform. [Ver los resultados](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/workflows/local-validation.yml)
 
 Las identidades de revisión local son simuladas y no establecen separación de funciones organizacional. El filtrado por nombre de clave no detecta todos los secretos posibles en HCL; entradas y propuestas deben tratarse como confidenciales.
 
@@ -155,9 +163,12 @@ Para definir un proyecto, [contacta a Emanuel Gonzalez Michea](https://www.linke
 
 ## Autor y credenciales
 
-**Emanuel Gonzalez Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
-Selecciona una insignia para verificar la credencial en Credly.
+<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 
-<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" width="126" height="126" alt="AWS Certified Developer – Associate"></a>
-<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" width="126" height="126" alt="CompTIA Security+ ce Certification"></a>
+<div align="center">
+
+← [05 Cloud Security & CSPM](https://github.com/griffin-it-consulting/aws-cloud-security-platform/blob/main/README.es.md) &nbsp;·&nbsp; [Toda la serie](https://github.com/griffin-it-consulting#serie-de-arquitectura-aws) &nbsp;·&nbsp; [07 AI Business Automation](https://github.com/griffin-it-consulting/aws-ai-business-automation/blob/main/README.es.md) →
+
+</div>
