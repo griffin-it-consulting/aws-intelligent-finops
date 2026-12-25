@@ -6,7 +6,7 @@
 
 ¿La evidencia disponible justifica económicamente un cambio de infraestructura? El motor local permite que ingeniería cloud y finanzas revisen los mismos supuestos, comparen escenarios e inspeccionen una modificación Terraform propuesta.
 
-Esta versión de desarrollo incluye inspección local de Terraform, estimaciones por dimensiones declaradas, escenarios financieros con Decimal, propuestas HCL aisladas y dashboard de consulta. Los catálogos completos de precios, descubrimiento cloud e integraciones de aprobación productiva quedan fuera del flujo local entregado.
+Esta demostración incluye inspección local de Terraform, estimaciones por dimensiones declaradas, escenarios financieros con Decimal, propuestas HCL aisladas y dashboard de consulta. Los catálogos completos de precios, descubrimiento cloud e integraciones de aprobación productiva quedan fuera del flujo local entregado.
 
 ## Primer piloto acotado
 

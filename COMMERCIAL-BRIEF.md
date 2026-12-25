@@ -6,7 +6,7 @@
 
 Is an infrastructure change economically justified by the available evidence? The local engine helps cloud engineers and finance stakeholders inspect the same assumptions, compare scenarios and review a proposed Terraform edit.
 
-This development build includes local Terraform inspection, declared-dimension cost estimates, Decimal-based financial scenarios, isolated HCL proposals and a read-only dashboard preview. Complete pricing catalogs, cloud discovery and production approval integrations remain outside the delivered local workflow.
+This demonstration includes local Terraform inspection, declared-dimension cost estimates, Decimal-based financial scenarios, isolated HCL proposals and a read-only dashboard. Complete pricing catalogs, cloud discovery and production approval integrations remain outside the delivered local workflow.
 
 ## A bounded first pilot
 

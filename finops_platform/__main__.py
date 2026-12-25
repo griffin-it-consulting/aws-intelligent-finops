@@ -61,7 +61,7 @@ def main():
                 from .packaging import package
                 print(json.dumps(package()))
             else:
-                print((ROOT / "IMPLEMENTATION-STATUS.md").read_text(encoding="utf-8"))
+                print((ROOT / "VALIDATION.md").read_text(encoding="utf-8"))
             return 0
         if args.command in {"configure", "validate", "anomalies", "forecast", "commitments", "waste", "rightsize", "inventory"}:
             authorize("analyze", args.mode)

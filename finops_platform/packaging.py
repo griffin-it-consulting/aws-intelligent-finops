@@ -19,7 +19,7 @@ def package():
             continue
         files[relative.as_posix()] = path.read_bytes()
     manifest = {name: hashlib.sha256(body).hexdigest() for name, body in files.items()}
-    files["manifest.json"] = (json.dumps({"version": "0.1.0-dev", "architecture": "V2", "files": manifest}, sort_keys=True, indent=2) + "\n").encode()
+    files["manifest.json"] = (json.dumps({"version": "0.1.0-dev", "files": manifest}, sort_keys=True, indent=2) + "\n").encode()
     directory = ROOT / "dist"
     directory.mkdir(exist_ok=True)
     target = directory / "aws-intelligent-finops-0.1.0-dev.zip"
