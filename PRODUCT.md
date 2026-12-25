@@ -6,6 +6,6 @@ The published 0.1.0 version provides the implemented local workflow: static insp
 
 Delivered source includes Python, TypeScript, Terraform, profiles, tests, installation scripts, dependency inventory, diagrams and bilingual documentation. The release ZIP carries a manifest and outer checksum.
 
-Feature completion, cloud integration, full security scanner coverage, production acceptance, licensing and support are outstanding. No savings guarantees or official AWS affiliation are claimed.
+Feature completion, cloud integration, resolution of the documented scanner findings, production acceptance, licensing and support are outstanding. No savings guarantees or official AWS affiliation are claimed.
 
 Public visibility does not itself grant a software license. Final commercial rights and terms remain an owner decision. Third-party licenses continue to apply. Contact the author through the professional profile linked in README.md.

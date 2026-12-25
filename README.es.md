@@ -118,7 +118,15 @@ python -m pytest -q
 
 **Esto es una demostración con datos ficticios.** Los recursos, precios y resultados son ejemplos. No provienen de un cliente y este repositorio no presenta ahorros obtenidos.
 
-**Qué se validó.** El [24 de diciembre de 2026](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/51613914554), GitHub Actions aprobó 47 pruebas de Python, la compilación del panel, la demostración completa y siete pruebas de Terraform con un proveedor AWS simulado. Las mismas comprobaciones se ejecutan en cada cambio.
+**Qué se validó.** El 25 de diciembre de 2026, GitHub Actions aprobó:
+
+- [47 pruebas de Python y siete de Terraform](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/51781879722), estas últimas con un proveedor AWS simulado, y la demostración completa.
+- La instalación en Linux con `install.sh`, hasta comprobar que el panel responde.
+- [El análisis de secretos y de vulnerabilidades](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/51781879742) en las dependencias.
+
+Las mismas comprobaciones se ejecutan en cada cambio.
+
+**Qué sigue pendiente.** Checkov, un analizador de seguridad para Terraform, registra 90 comprobaciones aprobadas y [26 fallidas](docs/SCAN-FINDINGS.md), explicadas una por una. La comprobación automática las muestra todas y falla si aparece otra.
 
 **Qué no se ha desplegado ni probado en AWS.** La herramienta nunca se ha conectado a una cuenta de AWS ni a una factura real. Los siete componentes de Terraform no forman todavía una aplicación que se pueda desplegar.
 
@@ -127,8 +135,7 @@ python -m pytest -q
 - Los costos cubiertos no equivalen a una factura completa. Revisa la [matriz de cobertura](docs/RESOURCE-COVERAGE.md).
 - No importa archivos de facturación de AWS (CUR o Parquet) ni incluye un catálogo completo de precios.
 - Las aprobaciones y los nombres de revisores son simulados. No hay inicio de sesión ni roles reales.
-- El panel es de solo lectura. El script `install.sh` no se ha probado en Linux.
-- Las comprobaciones automáticas no incluyen analizadores de seguridad.
+- El panel es de solo lectura.
 
 **Costos y seguridad.** Ejecutarla en tu computador no genera cargos de AWS, y las operaciones en la nube están bloqueadas. Trata los archivos y propuestas como confidenciales: el filtro oculta valores por el nombre del campo y puede pasar por alto un secreto. Ningún cálculo garantiza un ahorro. Un cambio real exige revisar rendimiento, seguridad y riesgo de reemplazo. [Seguridad](SECURITY.md)
 

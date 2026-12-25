@@ -118,7 +118,15 @@ python -m pytest -q
 
 **This is a demonstration with fictitious data.** The resources, prices and results are examples. They do not come from a client, and this repository reports no achieved savings.
 
-**What was checked.** On [24 December 2026](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/51613914554), GitHub Actions passed 47 Python tests, the dashboard build, the full demonstration and seven Terraform tests with a simulated AWS provider. The same checks run on every change.
+**What was checked.** On 25 December 2026, GitHub Actions passed:
+
+- [47 Python tests and seven Terraform tests](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/51781879722), the latter with a simulated AWS provider, and the full demonstration.
+- Installation on Linux with `install.sh`, up to checking that the dashboard answers.
+- [The scan for secrets and for vulnerabilities](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/51781879742) in the dependencies.
+
+The same checks run on every change.
+
+**What is still open.** Checkov, a security scanner for Terraform, records 90 passed checks and [26 failed ones](docs/SCAN-FINDINGS.md), explained one by one. The automated check shows all of them and fails if a new one appears.
 
 **What has not been deployed or tested in AWS.** The tool has never been connected to an AWS account or a real bill. The seven Terraform components do not yet form an application that can be deployed.
 
@@ -127,8 +135,7 @@ python -m pytest -q
 - The costs covered are not a complete bill. See the [coverage matrix](docs/RESOURCE-COVERAGE.md).
 - It does not import AWS billing files (CUR or Parquet) or include a complete price catalog.
 - Approvals and reviewer names are simulated. There is no sign-in and there are no real roles.
-- The dashboard is read-only. The `install.sh` script has not been tested on Linux.
-- The automated checks do not include security scanners.
+- The dashboard is read-only.
 
 **Costs and safety.** Running it on your computer creates no AWS charges, and cloud operations are blocked. Treat files and proposals as confidential: the filter hides values by field name and can miss a secret. No calculation guarantees a saving. A real change needs a review of performance, security and replacement risk. [Security](SECURITY.md)
 
