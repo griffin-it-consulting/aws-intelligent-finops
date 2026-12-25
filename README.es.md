@@ -149,7 +149,7 @@ Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye 
 
 [Piloto propuesto](COMMERCIAL-BRIEF.es.md) · [Comparar las demostraciones AWS](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md) · [Versión 0.1.0 (preliminar)](https://github.com/griffin-it-consulting/aws-intelligent-finops/releases/tag/v0.1.0-development)
 
-**Licencia.** Los términos aún no están definidos. Que el código sea público no concede permiso para usarlo comercialmente ni redistribuirlo. [Alcance del producto](PRODUCT.md)
+**Licencia.** [Solo evaluación](LICENSE). Puedes leer el código y probarlo para evaluarlo. El uso comercial, el uso en producción y la redistribución requieren un acuerdo escrito con el autor. No es una licencia de código abierto.
 
 ## Autor
 

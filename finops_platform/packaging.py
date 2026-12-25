@@ -13,7 +13,7 @@ def package():
         relative = path.relative_to(ROOT)
         if not path.is_file() or any(part in excluded for part in relative.parts):
             continue
-        if relative.parts[0] not in allowed and not (len(relative.parts) == 1 and (path.suffix in {".md", ".toml", ".lock"} or path.name in {".gitignore", ".gitattributes", "sbom.cdx.json"})):
+        if relative.parts[0] not in allowed and not (len(relative.parts) == 1 and (path.suffix in {".md", ".toml", ".lock"} or path.name in {"LICENSE", ".gitignore", ".gitattributes", "sbom.cdx.json"})):
             continue
         if path.suffix in {".pyc", ".db", ".tfstate", ".tfplan", ".tsbuildinfo"} or path.name.startswith(".env"):
             continue
