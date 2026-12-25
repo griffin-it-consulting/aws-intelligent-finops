@@ -1,40 +1,46 @@
-# Intelligent FinOps — evaluation brief
+# AWS Intelligent FinOps — proposed pilot
 
-[Español](COMMERCIAL-BRIEF.es.md) · [Technical scope](README.md) · [Financial methodology](FINANCIAL-METHODOLOGY.md)
+[Español](COMMERCIAL-BRIEF.es.md) · [See the demonstration](README.md) · [Compare the AWS demonstrations](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
 
-## The decision this supports
+For technology and finance teams that have an idea to spend less on AWS and need to know if it is worth it.
 
-Is an infrastructure change economically justified by the available evidence? The local engine helps cloud engineers and finance stakeholders inspect the same assumptions, compare scenarios and review a proposed Terraform edit.
+## What the pilot helps you decide
 
-This demonstration includes local Terraform inspection, declared-dimension cost estimates, Decimal-based financial scenarios, isolated HCL proposals and a read-only dashboard. Complete pricing catalogs, cloud discovery and production approval integrations remain outside the delivered local workflow.
+**Does this change pay for itself, or does it cost more than it saves?**
 
-## A bounded first pilot
+1. We choose a single change, such as a smaller server.
+2. We write down the current cost, usage, Region and the date of each price.
+3. We compare scenarios with recurring and implementation costs.
+4. We prepare the Terraform change as a separate proposal, without touching the original.
 
-Run the synthetic demonstration, then select a supported local input and one proposed change. Keep the baseline, workload assumptions, price date, Region and currency explicit. Export the financial report and isolated HCL diff for joint engineering and finance review.
+## What you receive
 
-| Review item | Deliverable to inspect | Acceptance question |
-| --- | --- | --- |
-| Cost coverage | Supported dimension subtotal and visible unknowns | Which costs are included, omitted or dependent on assumptions? |
-| Scenario economics | Baseline, recurring costs, implementation inputs and ROI | Do supported dimensions reconcile, and is the comparison based on consistent demand and currency? |
-| Infrastructure proposal | Exported HCL, structural comparison, diff and hashes | Is the proposed edit within the supported scope, with original source preserved? |
-| Decision handover | Report and recorded assumptions | Can another reviewer reproduce the scenario and identify the evidence still needed? |
+| Deliverable | It is complete when |
+| --- | --- |
+| Record of assumptions | Every figure shows its source, and unknowns are marked |
+| Scenario comparison | Finance and technology can repeat the calculation and get the same result |
+| Change proposal | The exact difference is ready for your team to review |
 
-Demonstration prices are synthetic. Projected savings and payback are scenario outputs, not observed billing outcomes or guarantees.
+These are proposed deliverables. Final scope, price and dates are agreed in writing before work starts.
 
-## Information for a customer evaluation
+## What I need from you
 
-Provide sanitized Terraform or supplied Plan JSON, dated regional prices, usage assumptions, implementation costs and the business baseline. Sensitive fields may appear in source files or plans; review them before sharing. No AWS credentials are required for the local evaluation.
+- The Terraform code of the resource, without confidential data.
+- The current cost and the usage metrics you have.
+- The person who decides.
 
-A scoped engagement should define the supported resource types, cost dimensions, evidence gaps and permitted proposal types. Production work additionally requires authenticated approval, source-drift controls, change acceptance and a post-change measurement window. The current local reviewer identity is simulated.
+Do not send passwords, access keys or customer data. You keep control of your accounts and authorize every change.
 
-## Commercial scope
+## What is tested and what is not
 
-An evaluation can produce an assumption register, a supported-scope scenario report and a reviewed proposal for one change. Additional collectors, catalogs, dashboards or deployment automation require explicit implementation scope. See the [resource coverage matrix](docs/RESOURCE-COVERAGE.md) before selecting a workload.
+The calculation, the report and the proposal work locally with fictional data, and 47 Python tests pass in GitHub Actions. The tool has not been connected to an AWS account or a real bill. Checkov keeps [26 documented findings](docs/SCAN-FINDINGS.md) in the Terraform components. [Validation record](VALIDATION.md)
 
-Licensing, implementation, operating costs and support terms require agreement. Public source availability does not grant commercial rights. No managed optimization service, savings commitment or SLA is included by this repository.
+## What is not included
 
-## Start with one cost decision
+Automatic bill import, a complete price catalog and applying the change in your account. Check the [coverage matrix](docs/RESOURCE-COVERAGE.md) before you choose the resource.
 
-[Discuss the scope with Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and identify the infrastructure change, available cost evidence and decision owner. Keep secrets and customer infrastructure records out of public channels.
+The pilot does not guarantee savings or compliance with a standard, and it does not include ongoing support or a service-level agreement (SLA). Charges from AWS and other providers belong to the account owner. Commercial use of the code requires a separate agreement.
 
-[Compare portfolio solutions](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
+## Next step
+
+[Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and include which cost worries you, what cost data you have and who makes the decision.

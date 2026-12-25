@@ -136,7 +136,7 @@ python -m pytest -q
 
 ## Contact
 
-**Next step: a review of your AWS costs.** It can start with a single change. The result can be a list of assumptions, a comparison of scenarios and one concrete proposal to decide on. [Contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and say which spending worries you, what cost data you have and who makes the decision.
+**Next step: a review of your AWS costs.** It can start with a single change. The result can be a list of assumptions, a comparison of scenarios and one concrete proposal to decide on. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and say which spending worries you, what cost data you have and who makes the decision.
 
 Scope, price and support are agreed separately. This repository does not include a managed service or a service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
 

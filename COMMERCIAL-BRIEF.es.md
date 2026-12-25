@@ -1,40 +1,46 @@
-# Intelligent FinOps — ficha de evaluación
+# AWS Intelligent FinOps — piloto propuesto
 
-[English](COMMERCIAL-BRIEF.md) · [Alcance técnico](README.es.md) · [Metodología financiera](FINANCIAL-METHODOLOGY.md)
+[English](COMMERCIAL-BRIEF.md) · [Ver la demostración](README.es.md) · [Comparar las demostraciones AWS](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
 
-## La decisión que facilita
+Para equipos de tecnología y finanzas que tienen una idea para gastar menos en AWS y necesitan saber si vale la pena.
 
-¿La evidencia disponible justifica económicamente un cambio de infraestructura? El motor local permite que ingeniería cloud y finanzas revisen los mismos supuestos, comparen escenarios e inspeccionen una modificación Terraform propuesta.
+## Qué decides con el piloto
 
-Esta demostración incluye inspección local de Terraform, estimaciones por dimensiones declaradas, escenarios financieros con Decimal, propuestas HCL aisladas y dashboard de consulta. Los catálogos completos de precios, descubrimiento cloud e integraciones de aprobación productiva quedan fuera del flujo local entregado.
+**¿Este cambio se paga solo, o cuesta más de lo que ahorra?**
 
-## Primer piloto acotado
+1. Elegimos un solo cambio, por ejemplo, un servidor más pequeño.
+2. Anotamos el costo actual, el uso, la región y la fecha de cada precio.
+3. Comparamos escenarios con los costos recurrentes y de implementación.
+4. Preparamos el cambio en Terraform como propuesta aparte, sin tocar el original.
 
-Ejecutar la demostración sintética y luego seleccionar una entrada local compatible y un cambio propuesto. Explicitar línea base, supuestos de carga, fecha del precio, región y moneda. Exportar reporte financiero y diff HCL aislado para revisión conjunta de ingeniería y finanzas.
+## Qué recibes
 
-| Elemento de revisión | Entregable a inspeccionar | Pregunta de aceptación |
-| --- | --- | --- |
-| Cobertura de costos | Subtotal de dimensiones compatibles e incógnitas visibles | ¿Qué costos están incluidos, omitidos o sujetos a supuestos? |
-| Economía del escenario | Línea base, costos recurrentes, implementación y ROI | ¿Concilian las dimensiones compatibles y se mantiene coherencia de demanda y moneda? |
-| Propuesta de infraestructura | HCL exportado, comparación estructural, diff y hashes | ¿El cambio está dentro del alcance compatible y conserva intacta la fuente original? |
-| Transferencia de la decisión | Reporte y supuestos registrados | ¿Puede otro revisor reproducir el escenario e identificar la evidencia pendiente? |
+| Entregable | Está completo cuando |
+| --- | --- |
+| Registro de supuestos | Cada cifra indica de dónde sale, y lo desconocido está marcado |
+| Comparación de escenarios | Finanzas y tecnología pueden repetir el cálculo y obtener lo mismo |
+| Propuesta de cambio | La diferencia exacta está lista para que tu equipo la revise |
 
-Los precios de la demostración son sintéticos. Ahorro y recuperación de inversión proyectados son resultados de escenarios, no resultados observados de facturación ni garantías.
+Son entregables propuestos. El alcance final, el precio y los plazos se acuerdan por escrito antes de empezar.
 
-## Información para evaluar un caso del comprador
+## Qué necesito de ti
 
-Aportar Terraform saneado o Plan JSON suministrado, precios regionales fechados, supuestos de uso, costos de implementación y línea base del negocio. Los archivos y planes pueden contener información sensible; revisarlos antes de compartirlos. La evaluación local no requiere credenciales AWS.
+- El código Terraform del recurso, sin datos confidenciales.
+- El costo actual y las métricas de uso que tengas.
+- La persona que decide.
 
-El acuerdo debe definir tipos de recursos y dimensiones de costo compatibles, evidencia faltante y tipos de propuestas permitidos. El trabajo productivo requiere además aprobación autenticada, controles de cambios de fuente, aceptación del cambio y un período de medición posterior. La identidad del revisor local es simulada.
+No envíes contraseñas, claves de acceso ni datos de clientes. Tú conservas el control de tus cuentas y autorizas cada cambio.
 
-## Alcance comercial
+## Qué está probado y qué no
 
-Una evaluación puede entregar un registro de supuestos, reporte del escenario dentro del alcance compatible y una propuesta revisada para un cambio. Recolectores, catálogos, dashboards o automatización de despliegue adicionales requieren alcance explícito de implementación. Consultar la [matriz de cobertura](docs/RESOURCE-COVERAGE.md) antes de seleccionar una carga.
+El cálculo, el informe y la propuesta funcionan en local con datos ficticios, y 47 pruebas de Python pasan en GitHub Actions. La herramienta no se ha conectado a una cuenta de AWS ni a una factura real. Checkov mantiene [26 hallazgos documentados](docs/SCAN-FINDINGS.md) en los componentes de Terraform. [Registro de validación](VALIDATION.md)
 
-Licencia, implementación, costos operativos y soporte requieren acuerdo. La disponibilidad pública del código no concede derechos comerciales. Este repositorio no incluye servicio gestionado de optimización, compromiso de ahorro ni SLA.
+## Qué queda fuera
 
-## Comenzar por una decisión de costos
+La importación automática de facturas, un catálogo completo de precios y la aplicación del cambio en tu cuenta. Revisa la [matriz de cobertura](docs/RESOURCE-COVERAGE.md) antes de elegir el recurso.
 
-[Conversar con Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) indicando cambio de infraestructura, evidencia de costos disponible y responsable de la decisión. Mantener secretos y datos de infraestructura de clientes fuera de canales públicos.
+El piloto no garantiza ahorros ni el cumplimiento de una norma, y no incluye soporte continuo ni un acuerdo de nivel de servicio (SLA). Los cargos de AWS y de otros proveedores son del dueño de la cuenta. El uso comercial del código requiere un acuerdo aparte.
 
-[Comparar soluciones del portafolio](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
+## Siguiente paso
+
+[Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica qué gasto te preocupa, qué datos de costos tienes y quién toma la decisión.
