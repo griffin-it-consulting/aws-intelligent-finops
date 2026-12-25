@@ -11,7 +11,7 @@ from .terraform import analyze_hcl, analyze_plan
 
 
 def main():
-    parser = argparse.ArgumentParser(description="FinOps local engineering CLI â€” no AWS execution")
+    parser = argparse.ArgumentParser(description="FinOps local engineering CLI - no AWS execution")
     parser.add_argument("--mode", default="development")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("version")
