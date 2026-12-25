@@ -6,7 +6,7 @@ from .demo import ROOT
 
 
 def package():
-    allowed = {"finops_platform", "tests", "dashboard", "examples", "scripts", "docs", "assets", "architecture", "config", "profiles", "policies", "terraform", ".github"}
+    allowed = {"finops_platform", "tests", "dashboard", "examples", "scripts", "docs", "assets", "architecture", "config", "profiles", "policies", "security", "terraform", ".github"}
     excluded = {".venv", ".local", "node_modules", "dist", ".terraform", "__pycache__", ".pytest_cache", ".ruff_cache"}
     files = {}
     for path in sorted(ROOT.rglob("*")):
