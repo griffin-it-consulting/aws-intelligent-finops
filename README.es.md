@@ -4,181 +4,154 @@
 
 # AWS Intelligent FinOps & Terraform Optimizer
 
-**Compara cambios de Terraform según sus costos, plazos de recuperación y criterios de reparto.**
+**Revisa si un cambio para gastar menos en AWS vale la pena, con sus supuestos a la vista, antes de aplicarlo.**
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/workflows/local-validation.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/workflows/local-validation.yml)
 
-Serie de arquitectura AWS 06/07 &nbsp;·&nbsp; Arquitectura V2 &nbsp;·&nbsp; Desarrollo 0.1.0 &nbsp;·&nbsp; Objetivo 1.0.0 &nbsp;·&nbsp; [English](README.md)
-
-[Arquitectura](#arquitectura) &nbsp;·&nbsp; [Vista local](#dashboard-propio--vista-previa-local) &nbsp;·&nbsp; [Inicio rápido](#inicio-rápido) &nbsp;·&nbsp; [Consultas comerciales](#entrega-y-consultas-comerciales)
+[Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
 
 </div>
 
-Base de análisis local para convertir configuración de infraestructura y evidencia financiera en propuestas de optimización revisables. Inspecciona Terraform, estima dimensiones declaradas de costo, compara escenarios y exporta cambios HCL sin conectarse a AWS.
+## El problema
 
-**Estado de entrega:** demostración local implementada. La especificación comercial completa y la aplicación cloud siguen en desarrollo. [Estado de implementación](IMPLEMENTATION-STATUS.md) · [Validación](VALIDATION.md)
+La factura de AWS sube y alguien propone usar un servidor más pequeño. Antes de aprobarlo, finanzas y tecnología necesitan responder:
 
-![Dashboard independiente con datos sintéticos calculados localmente](assets/dashboard.png)
+- ¿Cuánto cuesta hoy y de dónde sale esa cifra?
+- ¿Cuánto podría bajar, después de descontar lo que cuesta hacer el cambio?
+- ¿Qué costos no se conocen todavía?
+- ¿Qué línea del código cambiaría exactamente?
 
-<div align="center"><sub>Vista local con datos sintéticos. Interfaz propia del proyecto, no la consola de AWS.</sub></div>
+Sin esas respuestas, el ahorro prometido es solo una opinión.
 
-## Inicio rápido
+## Qué entrega esta demostración
 
-Requiere Python 3.10+, Node.js y npm, desde la raíz del repositorio.
+Es un ejemplo completo, con datos ficticios, de cómo convertir una idea de ahorro en una propuesta que finanzas y tecnología puedan revisar juntas.
 
-**PowerShell**
+| Pregunta | Qué puedes revisar |
+| --- | --- |
+| ¿De dónde sale el costo? | Un informe que muestra el precio y el uso supuestos, y marca lo que se desconoce |
+| ¿Vale la pena el cambio? | Escenarios con costos recurrentes, costo de implementación y retorno de la inversión |
+| ¿Hay evidencia suficiente? | Recomendaciones que piden investigar más cuando faltan métricas |
+| ¿Qué cambiaría? | Una propuesta aparte con la diferencia exacta en Terraform, sin tocar el archivo original |
+| ¿Cómo se reparte un costo compartido? | Un reparto entre equipos que conserva el total hasta el último centavo |
+
+![Panel local con datos ficticios](assets/dashboard.png)
+
+<div align="center"><sub>Panel propio de la demostración, con datos ficticios. No es la consola de AWS.</sub></div>
+
+## Pruébala
+
+Todo esto se ejecuta en tu computador. Necesitas Git, Python 3.10 o posterior, Node.js y npm. No hace falta una cuenta de AWS y no se crea nada en AWS.
+
+**Windows (PowerShell)**
 
 ```powershell
+git clone https://github.com/griffin-it-consulting/aws-intelligent-finops.git
+cd aws-intelligent-finops
 .\scripts\install.ps1
 .\.venv\Scripts\python.exe -m finops_platform dashboard
 ```
 
-**Bash**
+Si PowerShell bloquea el instalador, usa `powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1`. Se aplica solo a ese comando.
+
+**Linux (Bash)**
 
 ```bash
+git clone https://github.com/griffin-it-consulting/aws-intelligent-finops.git
+cd aws-intelligent-finops
 bash scripts/install.sh
 .venv/bin/python -m finops_platform dashboard
 ```
 
-Abre `http://127.0.0.1:8790` y detén con Ctrl+C. La demo genera reportes JSON/HTML y una propuesta en `.local/demo`. La instalación completa se verificó en Windows; el instalador Linux permanece sin probar.
+Abre `http://127.0.0.1:8790` y detén el panel con Ctrl+C. El informe y la propuesta de cambio quedan en `.local/demo`.
 
-## Valor para el negocio
+El ejemplo compara un servidor ficticio con una alternativa más pequeña:
 
-Para ingenieros cloud, profesionales FinOps y consultores que revisan la justificación financiera de un cambio de infraestructura.
+| Escenario ficticio | USD al mes |
+| --- | ---: |
+| Costo estimado actual (USD 0,20 por hora × 730 horas) | 146 |
+| Reducción bruta posible | 73 |
+| Costos recurrentes del cambio | 5 |
+| Reducción neta posible | 68 |
 
-| Necesidad | Mecanismo incluido | Utilidad para el equipo |
-| --- | --- | --- |
-| Explicar una estimación | Precios y uso explícitos, con valores desconocidos visibles | Identificar los supuestos que sustentan el subtotal. |
-| Comparar escenarios | Reconciliación Decimal, costos recurrentes y ROI con implementación | Revisar la economía del cambio antes de asumirla. |
-| Inspeccionar la modificación | Propuestas HCL aisladas, comparación estructural, diff y hashes | Revisar el cambio conservando intacta la fuente original. |
-
-El núcleo funciona sin otros repositorios, cuentas AWS ni APIs de IA de pago. Precios y resultados de la demostración son sintéticos. El ahorro proyectado depende de las entradas y no está garantizado.
-
-**Primer escenario de evaluación:** comparar un cambio de infraestructura con su línea base, revisar las dimensiones de costo cubiertas y examinar el diff HCL exportado antes de decidir si implementar. [Alcance y entregables del piloto](COMMERCIAL-BRIEF.es.md)
-
-### ¿Cómo se concilia el reparto de un costo compartido?
-
-Al repartir USD 0,02 entre cuatro equipos con igual peso, dos reciben un centavo y los otros dos reciben cero. El método del mayor resto conserva el total de la factura e invierte el reparto para un abono. Los empates se resuelven por identificador ascendente.
-
-**Prueba local** · Python 3.10+ con [requirements.lock](requirements.lock) · [Código](finops_platform/finance.py) · [Pruebas](tests/test_financial.py)
-
-```sh
-python -m pytest -q tests/test_financial.py -k allocation
-```
+El escenario supone además USD 350 de costos iniciales. **Son precios inventados para mostrar el cálculo.** No son precios oficiales de AWS ni un ahorro obtenido.
 
 ## Arquitectura
 
-![Flujo local implementado con fondo blanco](architecture/diagrams/local-flow.png)
+![Flujo local: entrada, costos, cálculo, propuesta, revisión e informes](architecture/diagrams/local-flow.png)
 
-El motor inspecciona archivos aportados, evalúa supuestos explícitos de precio y uso, calcula escenarios y exporta propuestas HCL aisladas. El dashboard presenta resultados del backend Python. Los componentes Terraform cloud se mantienen separados de la aplicación local.
+La herramienta lee archivos de Terraform, aplica los precios y el uso que le indicas, calcula escenarios y exporta una propuesta separada. No se conecta a AWS. El panel solo muestra los resultados.
 
-[Alcance de infraestructura](terraform/README.md) · [Decisiones](ARCHITECTURE-DECISIONS.md) · [Metodología financiera](FINANCIAL-METHODOLOGY.md)
-
-## Capacidades
-
-- Inspección estática de recursos/módulos HCL y Plan JSON aportado, con tratamiento de valores sensibles y desconocidos. No ejecuta proveedores ni módulos.
-- Precios por región, unidad y moneda, antigüedad de evidencia y estimaciones incompletas. La matriz mapea 17 tipos de recursos Terraform en 18 categorías; ALB/NLB comparten `aws_lb`.
-- Reconciliación Decimal, asignación compartida, escenarios de compromisos con demanda constante, anomalías por mediana, crecimiento y ROI.
-- Recomendaciones basadas en evidencia: sin métricas suficientes el resultado requiere investigación; CPU por sí sola no demuestra una oportunidad de ajuste.
-- Ediciones literales HCL permitidas, comprobación estructural, archivos separados y revisión independiente simulada.
-- CLI, perfiles, reportes, dashboard React, instaladores y empaquetado reproducible.
-
-La cobertura de dimensiones declaradas no equivale a cobertura completa de una factura. [Matriz y límites](docs/RESOURCE-COVERAGE.md)
-
-## Dashboard propio — vista previa local
-
-**Es la interfaz del proyecto, no la AWS Management Console.** El proyecto es independiente y no está afiliado ni avalado por AWS.
-
-Siete vistas cubren resumen, Terraform, oportunidades, proyecciones/anomalías, propuestas, ROI y reportes. Los valores provienen del motor Python. La interfaz actual es una vista previa de solo lectura; CLI y servicios Python admiten otras entradas locales.
-
-## Perfiles e integración
-
-| Perfil | Disponible hoy | Evolución prevista |
-| --- | --- | --- |
-| Starter | Núcleo local y valores de desarrollo | Revisión individual de infraestructura. |
-| Professional | El mismo núcleo local | Optimización y gobierno de costos de equipo. |
-| Enterprise | El mismo núcleo local | Asignación organizacional e integración cloud revisada. |
-
-El selector está implementado; los niveles comerciales diferenciados siguen pendientes. Los perfiles comparten restricciones. La inspección de Terraform es independiente; descubrimiento cloud y conectores automáticos con el portafolio no están implementados.
-
-[Esquema](config/schema.json) · [Perfiles](profiles/) · [Cobertura](docs/RESOURCE-COVERAGE.md)
-
-## Configuración y análisis
+[Metodología financiera](FINANCIAL-METHODOLOGY.md) · [Decisiones de diseño](ARCHITECTURE-DECISIONS.md) · [Componentes Terraform](terraform/README.md)
 
 <details>
-<summary><b>Ver los comandos</b></summary>
+<summary><b>Detalles técnicos</b></summary>
 
-Con el entorno virtual activo, o usando la ruta a su ejecutable Python:
+- **Lectura.** Archivos HCL y planes de Terraform en JSON que tú aportas. No ejecuta proveedores ni módulos.
+- **Precios.** Por región, unidad y moneda, con antigüedad visible. La matriz relaciona 17 tipos de recursos con 18 categorías de servicio.
+- **Cálculo.** Aritmética decimal, reparto de costos, compromisos con demanda constante, anomalías por mediana, crecimiento y retorno de la inversión.
+- **Propuestas.** Solo ediciones literales permitidas, con comparación estructural, hashes y revisión independiente simulada.
+- **Perfiles.** `starter`, `professional` y `enterprise` son etiquetas de configuración. Los tres usan el mismo motor.
+
+Otros comandos, con el entorno virtual activo:
 
 ```bash
 python -m finops_platform configure --profile professional --output platform.local.yaml
 python -m finops_platform validate --config platform.local.yaml
 python -m finops_platform analyze . --root examples/terraform
 python -m finops_platform roi --baseline 1000 --optimized 700 --recurring 50 --implementation 1000 --acquisition 500
-python -m finops_platform demo
 python -m pytest -q
-python -m finops_platform package
 ```
 
-Los comandos de configuración no sobrescriben archivos existentes. Las operaciones cloud y las APIs de pago están bloqueadas.
+[Esquema de configuración](config/schema.json) · [Dependencias](docs/DEPENDENCIES.md)
 
-</details>
-
-## Seguridad y validación
-
-**En cada cambio:** GitHub Actions ejecuta 47 pruebas Python, Ruff, la compilación del dashboard, la demo y planes simulados de siete raíces Terraform. [Ver los resultados](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/workflows/local-validation.yml)
-
-Las identidades de revisión local son simuladas y no establecen separación de funciones organizacional. El filtrado por nombre de clave no detecta todos los secretos posibles en HCL; entradas y propuestas deben tratarse como confidenciales.
-
-Pasaron **44 pruebas Python**, Ruff, compilación TypeScript/Vite y navegación de escritorio/móvil. Las **siete raíces Terraform** pasaron validación y planes simulados. Se verificaron instalación Windows limpia y repetida, integridad del archivo y empaquetado reproducible.
-
-Quedan pendientes API/identidad/procesamiento cloud, catálogos completos, optimización avanzada, escáneres y aceptación restante. Estos resultados corresponden al alcance de desarrollo, sin validación AWS real.
-
-[Evidencia](VALIDATION.md) · [Informe de ingeniería](FINAL-ENGINEERING-REPORT.md) · [Seguridad](SECURITY.md) · [Estado de entrega](IMPLEMENTATION-STATUS.md)
-
-## Mapa del repositorio
-
-<details>
-<summary><b>Ver las carpetas</b></summary>
-
-| Ruta | Contenido |
+| Carpeta | Contenido |
 | --- | --- |
-| [finops_platform](finops_platform/) | Análisis, finanzas, propuestas, CLI y servidor local |
-| [dashboard/frontend](dashboard/frontend/) | React, TypeScript y Vite |
-| [terraform](terraform/) | Siete raíces de componentes y pruebas simuladas |
-| [config](config/) / [profiles](profiles/) | Esquema, presets y mapeo |
-| [examples](examples/) / [tests](tests/) | Datos sintéticos y pruebas de comportamiento |
-| [scripts](scripts/) / [docs](docs/) | Instalación, comprobaciones y límites |
+| [finops_platform](finops_platform/) | Análisis, cálculos, propuestas, línea de comandos y servidor local |
+| [dashboard/frontend](dashboard/frontend/) | Panel en React y TypeScript |
+| [terraform](terraform/) | Siete componentes de infraestructura con pruebas simuladas |
+| [examples](examples/) / [tests](tests/) | Datos ficticios y pruebas |
 
 </details>
 
-## Entrega y consultas comerciales
+## Alcance
 
-[Descargar desarrollo 0.1.0](https://github.com/griffin-it-consulting/aws-intelligent-finops/releases/tag/v0.1.0-development) · [Alcance comercial](PRODUCT.md) · [Dependencias](docs/DEPENDENCIES.md)
+**Esto es una demostración con datos ficticios.** Los recursos, precios y resultados son ejemplos. No provienen de un cliente y este repositorio no presenta ahorros obtenidos.
 
-Para definir un proyecto, [contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica el uso previsto, tu entorno actual y los criterios de aceptación. Licencia, implementación, precio y soporte se acuerdan por separado. El repositorio no incluye un servicio gestionado ni un SLA.
+**Qué se validó.** El 25 de diciembre de 2026, GitHub Actions aprobó:
 
-[Comparar con las otras soluciones del portafolio](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
+- [47 pruebas de Python y siete de Terraform](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/51781879722), estas últimas con un proveedor AWS simulado, y la demostración completa.
+- La instalación en Linux con `install.sh`, hasta comprobar que el panel responde.
+- [El análisis de secretos y de vulnerabilidades](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/51781879742) en las dependencias.
 
-<details>
-<summary><b>Qué incluye y qué falta acordar</b></summary>
+Las mismas comprobaciones se ejecutan en cada cambio.
 
-La edición 0.1.0 permite inspeccionar el flujo local y definir una siguiente etapa de ingeniería. No es la versión comercial objetivo 1.0.0.
+**Qué sigue pendiente.** Checkov, un analizador de seguridad para Terraform, registra 90 comprobaciones aprobadas y [26 fallidas](docs/SCAN-FINDINGS.md), explicadas una por una. La comprobación automática las muestra todas y falla si aparece otra.
 
-| Incluido | Implementación adicional |
-| --- | --- |
-| Análisis Python, dimensiones de costo y escenarios | Catálogos completos, CUR/Parquet y optimización avanzada |
-| Propuestas HCL y revisión simulada | Roles autenticados, ciclo completo de aprobación y control de cambios en la fuente |
-| Vista React, reportes, CLI e instaladores | Sesiones interactivas y niveles comerciales diferenciados |
-| Siete componentes Terraform, pruebas y empaquetado | Aplicación cloud, escáneres e integración real |
+**Qué no se ha desplegado ni probado en AWS.** La herramienta nunca se ha conectado a una cuenta de AWS ni a una factura real. Los siete componentes de Terraform no forman todavía una aplicación que se pueda desplegar.
 
-**Ruta de evaluación:** ejecutar demo → revisar supuestos, reporte y diff → evaluar entradas locales compatibles → acordar integración y pruebas pendientes.
+**Otros límites**
 
-El ZIP incluye manifiesto SHA-256 y checksum externo; excluye credenciales, datos locales, estado y cachés. El frontend se recompila después de extraerlo. Cada release conserva su versión fija. Los derechos comerciales requieren acuerdo con el propietario; las dependencias mantienen sus licencias.
+- Los costos cubiertos no equivalen a una factura completa. Revisa la [matriz de cobertura](docs/RESOURCE-COVERAGE.md).
+- No importa archivos de facturación de AWS (CUR o Parquet) ni incluye un catálogo completo de precios.
+- Las aprobaciones y los nombres de revisores son simulados. No hay inicio de sesión ni roles reales.
+- El panel es de solo lectura.
 
-</details>
+**Costos y seguridad.** Ejecutarla en tu computador no genera cargos de AWS, y las operaciones en la nube están bloqueadas. Trata los archivos y propuestas como confidenciales: el filtro oculta valores por el nombre del campo y puede pasar por alto un secreto. Ningún cálculo garantiza un ahorro. Un cambio real exige revisar rendimiento, seguridad y riesgo de reemplazo. [Seguridad](SECURITY.md)
 
-## Autor y credenciales
+[Registro completo de validación](VALIDATION.md)
+
+## Contacto
+
+**Siguiente paso: una revisión de tus costos en AWS.** Puede empezar con un solo cambio. El resultado puede ser una lista de supuestos, la comparación de escenarios y una propuesta concreta para decidir. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica qué gasto te preocupa, qué datos de costos tienes y quién toma la decisión.
+
+Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye un servicio gestionado ni un acuerdo de nivel de servicio (SLA). El proyecto es independiente y no está afiliado a AWS ni avalado por AWS.
+
+[Piloto propuesto](COMMERCIAL-BRIEF.es.md) · [Comparar las demostraciones AWS](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md) · [Versión 0.1.0 (preliminar)](https://github.com/griffin-it-consulting/aws-intelligent-finops/releases/tag/v0.1.0-development)
+
+**Licencia.** [Solo evaluación](LICENSE). Puedes leer el código y probarlo para evaluarlo. El uso comercial, el uso en producción y la redistribución requieren un acuerdo escrito con el autor. No es una licencia de código abierto.
+
+## Autor
 
 **Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
@@ -186,6 +159,6 @@ El ZIP incluye manifiesto SHA-256 y checksum externo; excluye credenciales, dato
 
 <div align="center">
 
-← [05 Cloud Security & CSPM](https://github.com/griffin-it-consulting/aws-cloud-security-platform/blob/main/README.es.md) &nbsp;·&nbsp; [Toda la serie](https://github.com/griffin-it-consulting#serie-de-arquitectura-aws) &nbsp;·&nbsp; [07 AI Business Automation](https://github.com/griffin-it-consulting/aws-ai-business-automation/blob/main/README.es.md) →
+Más demostraciones: [Cloud Security](https://github.com/griffin-it-consulting/aws-cloud-security-platform/blob/main/README.es.md) &nbsp;·&nbsp; [Container Platform](https://github.com/griffin-it-consulting/aws-container-platform/blob/main/README.es.md) &nbsp;·&nbsp; [Ver todas](https://github.com/griffin-it-consulting)
 
 </div>

@@ -1,6 +1,19 @@
 # Validation evidence
 
-2026-12-09 · Windows · Python 3.10.11.
+## Hosted checks — 2026-12-25
+
+On Ubuntu:
+
+- [Checks](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/51781879722): 47 Python tests, Ruff, the dashboard build, the demonstration, packaging and seven Terraform mock plans passed. `scripts/install.sh` completed on a clean runner and the dashboard answered.
+- [Security](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/51781879742): Gitleaks, actionlint, pip-audit and Trivy (npm dependencies) reported no findings. Checkov reported 90 passed and 26 failed checks, all [documented](docs/SCAN-FINDINGS.md).
+
+## Hosted checks — 2026-12-24
+
+[GitHub Actions run](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/51613914554) on Ubuntu: 47 Python tests, Ruff, the dashboard build, the synthetic demo, source packaging and seven Terraform mock plans passed.
+
+## Local checks — 2026-12-09
+
+Windows · Python 3.10.11.
 
 - Python behavioral suite: 44 passed.
 - Ruff: passed.
@@ -11,8 +24,19 @@
 - HCL parser serialization mismatch found and corrected with explicit quote handling.
 - Terraform: all seven roots passed backend-disabled initialization, validation and mock-provider plans.
 - Clean installation: archive manifest verified, fresh Windows virtual environment installed, frontend built, demo ran, configuration validated and 44 tests passed. A second installer run passed. Cloud deploy command was rejected as expected. Two equivalent ZIP builds produced identical SHA-256.
-- Full security scanner suite, native Linux, live AWS integration: not tested.
+- Security scanners and native Linux were not tested in this local run; see the hosted checks above. Live AWS integration has never been tested.
 
 Only the described implemented subset is covered. Mock tests cannot establish cloud deployment readiness.
 
 Provider acquisition initially stalled during registry initialization. Reusing the project-local provider cache completed validation. Cache/source directory overlap was corrected. All roots share the same verified 6.28.0 provider hash; registry-supplied archive hashes from bootstrap were retained in each lockfile. No AWS provider plan was executed outside mock tests.
+
+## Not implemented
+
+- Resource-specific price selection, pricing tiers and optional charges. Cost and Usage Report (CUR) and Parquet adapters.
+- Richer resolution of Terraform variables, aliases and dependencies. Service-specific usage metrics.
+- Persistent approval lifecycle, authenticated reviewer roles and detection of changes in the original source. Local reviewer names are simulated.
+- Cloud API, sign-in and processing, AWS Data Exports integration and the Amazon Bedrock interface.
+- OPA policies and static analysis of application code beyond Ruff.
+- Interactive ROI. Dashboard views are read-only.
+
+The seven Terraform roots are infrastructure components, not a deployable application. Profile names are metadata: Starter, Professional and Enterprise run the same local engine.

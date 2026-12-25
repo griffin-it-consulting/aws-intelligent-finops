@@ -11,7 +11,7 @@ from .terraform import analyze_hcl, analyze_plan
 
 
 def main():
-    parser = argparse.ArgumentParser(description="FinOps local engineering CLI â€” no AWS execution")
+    parser = argparse.ArgumentParser(description="FinOps local engineering CLI - no AWS execution")
     parser.add_argument("--mode", default="development")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("version")
@@ -61,7 +61,7 @@ def main():
                 from .packaging import package
                 print(json.dumps(package()))
             else:
-                print((ROOT / "IMPLEMENTATION-STATUS.md").read_text(encoding="utf-8"))
+                print((ROOT / "VALIDATION.md").read_text(encoding="utf-8"))
             return 0
         if args.command in {"configure", "validate", "anomalies", "forecast", "commitments", "waste", "rightsize", "inventory"}:
             authorize("analyze", args.mode)
