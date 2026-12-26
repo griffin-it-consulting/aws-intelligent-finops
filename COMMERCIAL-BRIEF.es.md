@@ -33,7 +33,7 @@ No envíes contraseñas, claves de acceso ni datos de clientes. Tú conservas el
 
 ## Qué está probado y qué no
 
-El cálculo, el informe y la propuesta funcionan en local con datos ficticios, y 47 pruebas de Python pasan en GitHub Actions. La herramienta no se ha conectado a una cuenta de AWS ni a una factura real. Checkov mantiene [20 hallazgos documentados](docs/SCAN-FINDINGS.md) en los componentes de Terraform. [Registro de validación](VALIDATION.md)
+El cálculo, el informe y la propuesta funcionan en local con datos ficticios, y 47 pruebas de Python pasan en GitHub Actions. Seis de los siete componentes de Terraform se desplegaron una vez en una cuenta de AWS del autor, se probaron con datos ficticios y se eliminaron. La herramienta no se ha conectado a una factura real. Checkov mantiene [20 hallazgos documentados](docs/SCAN-FINDINGS.md) en los componentes de Terraform. [Registro de validación](VALIDATION.md)
 
 ## Qué queda fuera
 
