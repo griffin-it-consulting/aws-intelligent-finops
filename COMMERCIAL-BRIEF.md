@@ -33,7 +33,7 @@ Do not send passwords, access keys or customer data. You keep control of your ac
 
 ## What is tested and what is not
 
-The calculation, the report and the proposal work locally with fictional data, and 47 Python tests pass in GitHub Actions. The tool has not been connected to an AWS account or a real bill. Checkov keeps [26 documented findings](docs/SCAN-FINDINGS.md) in the Terraform components. [Validation record](VALIDATION.md)
+The calculation, the report and the proposal work locally with fictional data, and 47 Python tests pass in GitHub Actions. The tool has not been connected to an AWS account or a real bill. Checkov keeps [20 documented findings](docs/SCAN-FINDINGS.md) in the Terraform components. [Validation record](VALIDATION.md)
 
 ## What is not included
 

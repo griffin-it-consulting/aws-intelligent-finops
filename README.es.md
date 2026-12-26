@@ -126,7 +126,7 @@ python -m pytest -q
 
 Las mismas comprobaciones se ejecutan en cada cambio.
 
-**Qué sigue pendiente.** Checkov, un analizador de seguridad para Terraform, registra 90 comprobaciones aprobadas y [26 fallidas](docs/SCAN-FINDINGS.md), explicadas una por una. La comprobación automática las muestra todas y falla si aparece otra.
+**Qué sigue pendiente.** Checkov, un analizador de seguridad para Terraform, registra 100 comprobaciones aprobadas y [20 fallidas](docs/SCAN-FINDINGS.md), explicadas una por una. La comprobación automática las muestra todas y falla si aparece otra.
 
 **Qué no se ha desplegado ni probado en AWS.** La herramienta nunca se ha conectado a una cuenta de AWS ni a una factura real. Los siete componentes de Terraform no forman todavía una aplicación que se pueda desplegar.
 

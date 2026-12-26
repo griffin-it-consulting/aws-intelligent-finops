@@ -126,7 +126,7 @@ python -m pytest -q
 
 The same checks run on every change.
 
-**What is still open.** Checkov, a security scanner for Terraform, records 90 passed checks and [26 failed ones](docs/SCAN-FINDINGS.md), explained one by one. The automated check shows all of them and fails if a new one appears.
+**What is still open.** Checkov, a security scanner for Terraform, records 100 passed checks and [20 failed ones](docs/SCAN-FINDINGS.md), explained one by one. The automated check shows all of them and fails if a new one appears.
 
 **What has not been deployed or tested in AWS.** The tool has never been connected to an AWS account or a real bill. The seven Terraform components do not yet form an application that can be deployed.
 

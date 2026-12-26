@@ -11,21 +11,8 @@
           ]
         },
         {
-          "resource": "aws_kms_key.platform",
-          "check_ids": [
-            "CKV2_AWS_64"
-          ]
-        },
-        {
-          "resource": "aws_kms_key.state",
-          "check_ids": [
-            "CKV2_AWS_64"
-          ]
-        },
-        {
           "resource": "aws_s3_bucket.frontend",
           "check_ids": [
-            "CKV2_AWS_61",
             "CKV2_AWS_62",
             "CKV_AWS_144",
             "CKV_AWS_145",
@@ -35,7 +22,6 @@
         {
           "resource": "module.financial.aws_s3_bucket.this",
           "check_ids": [
-            "CKV2_AWS_61",
             "CKV2_AWS_62",
             "CKV_AWS_144",
             "CKV_AWS_18"
@@ -44,7 +30,6 @@
         {
           "resource": "module.results.aws_s3_bucket.this",
           "check_ids": [
-            "CKV2_AWS_61",
             "CKV2_AWS_62",
             "CKV_AWS_144",
             "CKV_AWS_18"
@@ -53,7 +38,6 @@
         {
           "resource": "module.state.aws_s3_bucket.this",
           "check_ids": [
-            "CKV2_AWS_61",
             "CKV2_AWS_62",
             "CKV_AWS_144",
             "CKV_AWS_18"

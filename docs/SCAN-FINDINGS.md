@@ -1,6 +1,6 @@
 # Static scan findings
 
-Checkov 3.2.495 reports **90 passed and 26 failed checks** on the Terraform code. Nothing is suppressed: every run in GitHub Actions prints the full list. A [baseline](../security/checkov-baseline.json) then rejects any finding that is not in this document.
+Checkov 3.2.495 reports **100 passed and 20 failed checks** on the Terraform code. Nothing is suppressed: every run in GitHub Actions prints the full list. A [baseline](../security/checkov-baseline.json) then rejects any finding that is not in this document.
 
 The code has never been deployed to AWS. These findings must be fixed or accepted by the account owner before it is.
 
@@ -14,10 +14,17 @@ The code has never been deployed to AWS. These findings must be fixed or accepte
 | CKV_AWS_145 | 1 | The dashboard bucket uses S3-managed keys, not a KMS key. | It holds only the public files of the interface. Use KMS if your policy requires it. |
 | CKV_AWS_144 | 4 | Buckets are not replicated to another Region. | Replication duplicates storage. Decide it with your recovery objectives. |
 | CKV_AWS_18 | 4 | Buckets do not record access logs. | Choose a central log bucket. |
-| CKV2_AWS_61 | 4 | Buckets have no lifecycle rules, so old versions accumulate. | Agree on a retention period for financial data and Terraform state. |
 | CKV2_AWS_62 | 4 | Buckets do not send event notifications. | Only needed if another system must react to new files. |
-| CKV2_AWS_64 | 2 | KMS keys rely on the default key policy. | Write a policy that names your administrators and users. |
 
 Trivy reports two of these same points as HIGH: the missing firewall and the S3-managed key.
 
 Checkov cannot read two Terraform test files (`*.tftest.hcl`). They contain mock tests, not resources, and Terraform runs them separately.
+
+## Fixed on 26 December 2026
+
+Six findings were fixed because the change adds no AWS charge:
+
+- **CKV2_AWS_64:** The KMS keys have an explicit policy. It gives the same access as the AWS default: the account controls the key through IAM.
+- **CKV2_AWS_61:** Buckets now delete old versions of files: after 365 days for state, financial data and query results (`retention_days`), and after 90 days for the dashboard. Current files are kept. Check that 365 days meets your record-keeping rules before deployment.
+
+The remaining findings add cost, or need a decision only the account owner can make, such as a domain, the allowed countries or log retention.

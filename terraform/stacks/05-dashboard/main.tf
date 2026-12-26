@@ -19,6 +19,18 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "frontend" {
     apply_server_side_encryption_by_default { sse_algorithm = "AES256" }
   }
 }
+# Deletes only versions that were already replaced or deleted. Current files are never removed.
+resource "aws_s3_bucket_lifecycle_configuration" "frontend" {
+  bucket     = aws_s3_bucket.frontend.id
+  depends_on = [aws_s3_bucket_versioning.frontend]
+  rule {
+    id     = "retention"
+    status = "Enabled"
+    filter {}
+    noncurrent_version_expiration { noncurrent_days = 90 }
+    abort_incomplete_multipart_upload { days_after_initiation = 7 }
+  }
+}
 resource "aws_cloudfront_origin_access_control" "frontend" {
   name                              = format("%s-frontend", var.name)
   origin_access_control_origin_type = "s3"
