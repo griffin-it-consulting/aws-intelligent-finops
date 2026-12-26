@@ -17,6 +17,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "frontend" {
   bucket = aws_s3_bucket.frontend.id
   rule {
     apply_server_side_encryption_by_default { sse_algorithm = "AES256" }
+    blocked_encryption_types = ["SSE-C"]
   }
 }
 # Deletes only versions that were already replaced or deleted. Current files are never removed.

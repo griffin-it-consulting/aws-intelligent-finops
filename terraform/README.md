@@ -8,4 +8,4 @@ Dependencies: 00 → 01; 01 → 02,03,06; 03 → 06. Roots 04 and 05 can be conf
 
 Pending: CUR exports and existing-resource ownership, Lambda processing/scheduling, API/Cognito runtime, cloud approval workflows and Bedrock. Do not upload the synthetic local dashboard to a cloud distribution. No cloud deployment is authorized.
 
-An existing service anomaly monitor must be inventoried before applying root 04. Notifications need reviewed KMS service permissions and confirmed subscriptions. These environment integrations have not been validated.
+AWS rejects a second service anomaly monitor in the same account. If the account already has one, set `existing_anomaly_monitor_arn` in root 04 and it will be reused. Notifications need reviewed KMS service permissions and confirmed subscriptions. These environment integrations have not been validated.

@@ -114,6 +114,53 @@ python -m pytest -q
 
 </details>
 
+## Tested in AWS
+
+On 26 December 2026 this code was deployed in the author's own AWS account, tested and deleted the same day. The test covered six of the seven Terraform components, each on its own and with fictitious data. It used fictitious data and is not a client project.
+
+| What was tested | Result |
+| --- | --- |
+| Cost query | Athena read a fictitious cost file and returned the expected USD 146 |
+| Storage and queue | DynamoDB stored the fictitious analysis and SQS delivered the message |
+| Dashboard | Served by CloudFront over HTTPS. Opening the bucket directly returned 403 |
+| Alarm | Created and in the OK state |
+| Removal | 36 resources created and 36 deleted |
+
+**What the test corrected.** AWS rejected component 04, cost anomalies, because the account already had a monitor of that type. This version can reuse the existing one. That correction passes the simulated tests, but has not been applied in AWS.
+
+![Dashboard on CloudFront, fictitious data](assets/aws-test/02-panel-en-cloudfront.png)
+
+<div align="center"><sub>Dashboard on CloudFront, fictitious data</sub></div>
+
+<details>
+<summary><b>All the console screenshots (6)</b></summary>
+
+The console is in Spanish. Grey boxes hide the account number and user.
+
+![Deployment and tests, with the component 04 failure](assets/aws-test/01-despliegue-y-pruebas.png)
+
+<div align="center"><sub>Deployment and tests, with the component 04 failure</sub></div>
+
+![Buckets](assets/aws-test/03-buckets.png)
+
+<div align="center"><sub>Buckets</sub></div>
+
+![Fictitious analysis in DynamoDB](assets/aws-test/04-datos-dynamodb.png)
+
+<div align="center"><sub>Fictitious analysis in DynamoDB</sub></div>
+
+![CloudFront distribution](assets/aws-test/05-cloudfront.png)
+
+<div align="center"><sub>CloudFront distribution</sub></div>
+
+![Everything deleted](assets/aws-test/06-eliminado-y-comprobado.png)
+
+<div align="center"><sub>Everything deleted</sub></div>
+
+</details>
+
+It worked during a short test. That does not make it ready for production. [Conditions and full record](VALIDATION.md#aws-test--2026-12-26)
+
 ## Scope
 
 **This is a demonstration with fictitious data.** The resources, prices and results are examples. They do not come from a client, and this repository reports no achieved savings.
@@ -128,7 +175,11 @@ The same checks run on every change.
 
 **What is still open.** Checkov, a security scanner for Terraform, records 100 passed checks and [20 failed ones](docs/SCAN-FINDINGS.md), explained one by one. The automated check shows all of them and fails if a new one appears.
 
-**What has not been deployed or tested in AWS.** The tool has never been connected to an AWS account or a real bill. The seven Terraform components do not yet form an application that can be deployed.
+**What has not been tested in AWS**
+
+- A real bill or real AWS cost data.
+- Component 04, budgets and cost anomalies.
+- The tool connected to AWS. The Terraform components do not yet form a complete application.
 
 **Other limits**
 

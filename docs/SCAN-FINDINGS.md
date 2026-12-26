@@ -2,7 +2,7 @@
 
 Checkov 3.2.495 reports **100 passed and 20 failed checks** on the Terraform code. Nothing is suppressed: every run in GitHub Actions prints the full list. A [baseline](../security/checkov-baseline.json) then rejects any finding that is not in this document.
 
-The code has never been deployed to AWS. These findings must be fixed or accepted by the account owner before it is.
+The code was deployed to AWS only for a [short test](../VALIDATION.md#aws-test--2026-12-26). These findings must be fixed or accepted by the account owner before any real use.
 
 | Rule | Count | What it means | Decision before deployment |
 | --- | ---: | --- | --- |
