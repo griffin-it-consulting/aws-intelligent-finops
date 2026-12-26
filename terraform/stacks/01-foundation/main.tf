@@ -13,6 +13,11 @@ variable "role_policies" {
 resource "aws_kms_key" "platform" {
   enable_key_rotation     = true
   deletion_window_in_days = 30
+  # Same access as the AWS default policy, written out: IAM policies in this account decide who uses the key.
+  policy = jsonencode({
+    Version   = "2012-10-17"
+    Statement = [{ Sid = "AccountAdministration", Effect = "Allow", Principal = { AWS = format("arn:aws:iam::%s:root", var.account_id) }, Action = "kms:*", Resource = "*" }]
+  })
   lifecycle { prevent_destroy = true }
 }
 resource "aws_iam_role" "delivery" {
