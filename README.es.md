@@ -49,6 +49,10 @@ Es un ejemplo completo, con datos ficticios, de cómo convertir una idea de ahor
 
 [Ampliar captura](assets/aws-test/01-despliegue-y-pruebas.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
 
+**GitHub Actions** · [Análisis con datos sintéticos y pruebas de Terraform simuladas](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/51960448827) · [ba60d4a](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/ba60d4ae73b474475537a575bb322de3de135529)
+
+Estas comprobaciones no despliegan recursos. La captura de CloudShell corresponde a una prueba independiente.
+
 <details>
 <summary><b>Resultados y capturas adicionales (5)</b></summary>
 
@@ -111,11 +115,17 @@ El escenario supone además USD 350 de costos iniciales. **Son precios inventado
 
 ## Arquitectura
 
-![Flujo local: entrada, costos, cálculo, propuesta, revisión e informes](architecture/diagrams/local-flow.png)
+![Consulta de costos · datos ficticios. Amazon S3 → Amazon Athena → Resultado. Panel de prueba · distribución independiente. Navegador → CloudFront → S3 privado.](assets/architecture-es.svg)
+
+**¿Qué representa el importe mostrado?** Los 146 USD proceden de datos sintéticos. La consulta y el panel se probaron por separado. El componente 04 no completó el despliegue del monitor de anomalías.
+
+**Próxima validación.** Validar la reutilización del monitor en una cuenta de prueba y conciliar el total de un conjunto de costos conocido antes de estimar ahorros.
+
+[Vista de arquitectura](assets/architecture-es.svg) · [Código](terraform/stacks/02-financial-data/main.tf) · [Panel](terraform/stacks/05-dashboard/main.tf) · [Ver captura relacionada](assets/aws-test/02-panel-en-cloudfront.png)
 
 La herramienta lee archivos de Terraform, aplica los precios y el uso que le indicas, calcula escenarios y exporta una propuesta separada. No se conecta a AWS. El panel solo muestra los resultados.
 
-[Metodología financiera](FINANCIAL-METHODOLOGY.md) · [Decisiones de diseño](ARCHITECTURE-DECISIONS.md) · [Componentes Terraform](terraform/README.md)
+[Metodología financiera](FINANCIAL-METHODOLOGY.md) · [Decisiones de diseño](ARCHITECTURE-DECISIONS.md) · [Componentes Terraform](terraform/README.md) · [Vista general](architecture/diagrams/local-flow.png)
 
 <details>
 <summary><b>Detalles técnicos</b></summary>

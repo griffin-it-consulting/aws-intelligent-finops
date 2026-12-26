@@ -49,6 +49,10 @@ It is a worked example, using fictitious data, of how a cost-saving idea becomes
 
 [Full-size screenshot](assets/aws-test/01-despliegue-y-pruebas.png) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
 
+**GitHub Actions** · [Synthetic analysis and mock Terraform tests](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/51960448827) · [ba60d4a](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/ba60d4ae73b474475537a575bb322de3de135529)
+
+These checks deploy no resources. The CloudShell screenshot records a separate test.
+
 <details>
 <summary><b>Results and supporting screenshots (5)</b></summary>
 
@@ -111,11 +115,17 @@ The scenario also assumes USD 350 of upfront costs. **These prices are invented 
 
 ## Architecture
 
-![Local flow: input, costs, calculation, proposal, review and reports](architecture/diagrams/local-flow.png)
+![Cost query · synthetic data. Amazon S3 → Amazon Athena → Result. Test dashboard · separate distribution. Browser → CloudFront → Private S3.](assets/architecture-en.svg)
+
+**What does the amount represent?** The USD 146 came from synthetic data. The query and dashboard were tested separately. Component 04 did not complete the anomaly monitor deployment.
+
+**Next validation.** Check monitor reuse in a test account and reconcile a known cost dataset before estimating savings.
+
+[Architecture view](assets/architecture-en.svg) · [Source](terraform/stacks/02-financial-data/main.tf) · [Dashboard](terraform/stacks/05-dashboard/main.tf) · [Related screenshot](assets/aws-test/02-panel-en-cloudfront.png)
 
 The tool reads Terraform files, applies the prices and usage you give it, calculates scenarios and exports a separate proposal. It does not connect to AWS. The dashboard only displays the results.
 
-[Financial methodology](FINANCIAL-METHODOLOGY.md) · [Design decisions](ARCHITECTURE-DECISIONS.md) · [Terraform components](terraform/README.md)
+[Financial methodology](FINANCIAL-METHODOLOGY.md) · [Design decisions](ARCHITECTURE-DECISIONS.md) · [Terraform components](terraform/README.md) · [Overview](architecture/diagrams/local-flow.png)
 
 <details>
 <summary><b>Technical details</b></summary>
