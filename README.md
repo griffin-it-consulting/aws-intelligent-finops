@@ -8,7 +8,7 @@
 
 [![Check status](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/workflows/local-validation.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/workflows/local-validation.yml)
 
-[Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
+[Test evidence](#tested-in-aws) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
 
 </div>
 
@@ -38,6 +38,39 @@ It is a worked example, using fictitious data, of how a cost-saving idea becomes
 ![Local dashboard with fictitious data](assets/dashboard.png)
 
 <div align="center"><sub>The demonstration's own dashboard, with fictitious data. It is not the AWS console.</sub></div>
+
+## Tested in AWS
+
+**Athena returned the expected USD 146 from synthetic data.** DynamoDB recorded the same amount. Six of seven components ran independently. Component 04 failed because an anomaly monitor of that type already existed. The figure is a test value, not an actual bill or savings.
+
+26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`eb73533`](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/eb73533f5aa4aa0df5492d67f8436b4481774e4b)
+
+![CloudShell shows 146 in Athena and DynamoDB and an error creating the anomaly monitor.](assets/aws-test/01-despliegue-y-pruebas.png)
+
+[Full-size screenshot](assets/aws-test/01-despliegue-y-pruebas.png) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
+
+<details>
+<summary><b>Results and supporting screenshots (5)</b></summary>
+
+| What was tested | Result |
+| --- | --- |
+| Cost query | Athena read a fictitious cost file and returned the expected USD 146 |
+| Storage and queue | DynamoDB stored the fictitious analysis and SQS delivered the message |
+| Dashboard | Served by CloudFront over HTTPS. Opening the bucket directly returned 403 |
+| Alarm | Created and in the OK state |
+| Removal | 36 resources created and 36 deleted |
+
+The test used demo data in the author’s AWS account. The environment was taken down the same day. The validation record lists test-specific settings and cleanup details.
+
+The fix allows reuse of the existing monitor. It passed mock tests and still needs verification in AWS.
+
+- [Dashboard on CloudFront, fictitious data](assets/aws-test/02-panel-en-cloudfront.png)
+- [Buckets](assets/aws-test/03-buckets.png)
+- [Fictitious analysis in DynamoDB](assets/aws-test/04-datos-dynamodb.png)
+- [CloudFront distribution](assets/aws-test/05-cloudfront.png)
+- [Resource cleanup and final checks](assets/aws-test/06-eliminado-y-comprobado.png)
+
+</details>
 
 ## Try it
 
@@ -114,53 +147,6 @@ python -m pytest -q
 
 </details>
 
-## Tested in AWS
-
-On 26 December 2026 this code was deployed in the author's own AWS account, tested and deleted the same day. The test covered six of the seven Terraform components, each on its own and with fictitious data. It used fictitious data and is not a client project.
-
-| What was tested | Result |
-| --- | --- |
-| Cost query | Athena read a fictitious cost file and returned the expected USD 146 |
-| Storage and queue | DynamoDB stored the fictitious analysis and SQS delivered the message |
-| Dashboard | Served by CloudFront over HTTPS. Opening the bucket directly returned 403 |
-| Alarm | Created and in the OK state |
-| Removal | 36 resources created and 36 deleted |
-
-**What the test corrected.** AWS rejected component 04, cost anomalies, because the account already had a monitor of that type. This version can reuse the existing one. That correction passes the simulated tests, but has not been applied in AWS.
-
-![Dashboard on CloudFront, fictitious data](assets/aws-test/02-panel-en-cloudfront.png)
-
-<div align="center"><sub>Dashboard on CloudFront, fictitious data</sub></div>
-
-<details>
-<summary><b>All the console screenshots (6)</b></summary>
-
-The console is in Spanish. Grey boxes hide the account number and user.
-
-![Deployment and tests, with the component 04 failure](assets/aws-test/01-despliegue-y-pruebas.png)
-
-<div align="center"><sub>Deployment and tests, with the component 04 failure</sub></div>
-
-![Buckets](assets/aws-test/03-buckets.png)
-
-<div align="center"><sub>Buckets</sub></div>
-
-![Fictitious analysis in DynamoDB](assets/aws-test/04-datos-dynamodb.png)
-
-<div align="center"><sub>Fictitious analysis in DynamoDB</sub></div>
-
-![CloudFront distribution](assets/aws-test/05-cloudfront.png)
-
-<div align="center"><sub>CloudFront distribution</sub></div>
-
-![Everything deleted](assets/aws-test/06-eliminado-y-comprobado.png)
-
-<div align="center"><sub>Everything deleted</sub></div>
-
-</details>
-
-It worked during a short test. That does not make it ready for production. [Conditions and full record](VALIDATION.md#aws-test--2026-12-26)
-
 ## Scope
 
 **This is a demonstration with fictitious data.** The resources, prices and results are examples. They do not come from a client, and this repository reports no achieved savings.
@@ -194,7 +180,7 @@ The same checks run on every change.
 
 ## Contact
 
-**Next step: a review of your AWS costs.** It can start with a single change. The result can be a list of assumptions, a comparison of scenarios and one concrete proposal to decide on. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and say which spending worries you, what cost data you have and who makes the decision.
+**Next step: a review of your AWS costs.** It can start with a single change. The result can be a list of assumptions, a comparison of scenarios and one concrete proposal to decide on. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) and say which spending worries you, what cost data you have and who makes the decision.
 
 Scope, price and support are agreed separately. This repository does not include a managed service or a service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
 
@@ -204,7 +190,7 @@ Scope, price and support are agreed separately. This repository does not include
 
 ## Author
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 

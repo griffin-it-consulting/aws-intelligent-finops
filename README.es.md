@@ -8,7 +8,7 @@
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/workflows/local-validation.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/workflows/local-validation.yml)
 
-[Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
+[Evidencia](#probada-en-aws) &nbsp;·&nbsp; [Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
 
 </div>
 
@@ -38,6 +38,39 @@ Es un ejemplo completo, con datos ficticios, de cómo convertir una idea de ahor
 ![Panel local con datos ficticios](assets/dashboard.png)
 
 <div align="center"><sub>Panel propio de la demostración, con datos ficticios. No es la consola de AWS.</sub></div>
+
+## Probada en AWS
+
+**Athena devolvió los 146 USD previstos con datos ficticios.** DynamoDB registró el mismo importe. Se probaron seis de los siete componentes por separado. El monitor de anomalías del componente 04 falló porque ya existía uno del mismo tipo. El importe corresponde al ejemplo, no a una factura ni a un ahorro real.
+
+26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`eb73533`](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/eb73533f5aa4aa0df5492d67f8436b4481774e4b)
+
+![CloudShell muestra el resultado 146 de Athena y DynamoDB y el error al crear el monitor de anomalías.](assets/aws-test/01-despliegue-y-pruebas.png)
+
+[Ampliar captura](assets/aws-test/01-despliegue-y-pruebas.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
+
+<details>
+<summary><b>Resultados y capturas adicionales (5)</b></summary>
+
+| Qué se probó | Resultado |
+| --- | --- |
+| Consulta de costos | Athena leyó un archivo de costos ficticio y devolvió los 146 USD esperados |
+| Datos y cola | DynamoDB guardó el análisis ficticio y SQS entregó el mensaje |
+| Panel | Servido por CloudFront con HTTPS. Abrir el bucket directamente devolvió 403 |
+| Alarma | Creada y en estado OK |
+| Eliminación | 36 recursos creados y 36 eliminados |
+
+Prueba temporal en la cuenta del autor con datos de demostración. El entorno se retiró el mismo día. El registro de validación detalla los ajustes de la copia de prueba y los recursos eliminados.
+
+La corrección permite reutilizar el monitor existente. Se verificó con pruebas simuladas y sigue pendiente su validación en AWS.
+
+- [Panel en CloudFront, datos ficticios](assets/aws-test/02-panel-en-cloudfront.png)
+- [Buckets](assets/aws-test/03-buckets.png)
+- [Análisis ficticio en DynamoDB](assets/aws-test/04-datos-dynamodb.png)
+- [Distribución de CloudFront](assets/aws-test/05-cloudfront.png)
+- [Retiro de recursos y comprobaciones finales](assets/aws-test/06-eliminado-y-comprobado.png)
+
+</details>
 
 ## Pruébala
 
@@ -114,53 +147,6 @@ python -m pytest -q
 
 </details>
 
-## Probada en AWS
-
-El 26 de diciembre de 2026 este código se desplegó en una cuenta de AWS del autor, se probó y se eliminó el mismo día. La prueba cubrió seis de los siete componentes de Terraform, cada uno por separado y con datos ficticios. Usó datos ficticios y no es un proyecto de un cliente.
-
-| Qué se probó | Resultado |
-| --- | --- |
-| Consulta de costos | Athena leyó un archivo de costos ficticio y devolvió los 146 USD esperados |
-| Datos y cola | DynamoDB guardó el análisis ficticio y SQS entregó el mensaje |
-| Panel | Servido por CloudFront con HTTPS. Abrir el bucket directamente devolvió 403 |
-| Alarma | Creada y en estado OK |
-| Eliminación | 36 recursos creados y 36 eliminados |
-
-**Qué corrigió la prueba.** AWS rechazó el componente 04, anomalías de costo, porque la cuenta ya tenía un monitor de ese tipo. Esta versión puede reutilizar el existente. Esa corrección pasa las pruebas simuladas, pero no se ha aplicado en AWS.
-
-![Panel en CloudFront, datos ficticios](assets/aws-test/02-panel-en-cloudfront.png)
-
-<div align="center"><sub>Panel en CloudFront, datos ficticios</sub></div>
-
-<details>
-<summary><b>Todos los pantallazos de la consola (6)</b></summary>
-
-Los recuadros grises ocultan el número de cuenta y el usuario.
-
-![Despliegue y pruebas, con el fallo del componente 04](assets/aws-test/01-despliegue-y-pruebas.png)
-
-<div align="center"><sub>Despliegue y pruebas, con el fallo del componente 04</sub></div>
-
-![Buckets](assets/aws-test/03-buckets.png)
-
-<div align="center"><sub>Buckets</sub></div>
-
-![Análisis ficticio en DynamoDB](assets/aws-test/04-datos-dynamodb.png)
-
-<div align="center"><sub>Análisis ficticio en DynamoDB</sub></div>
-
-![Distribución de CloudFront](assets/aws-test/05-cloudfront.png)
-
-<div align="center"><sub>Distribución de CloudFront</sub></div>
-
-![Todo eliminado](assets/aws-test/06-eliminado-y-comprobado.png)
-
-<div align="center"><sub>Todo eliminado</sub></div>
-
-</details>
-
-Funcionó durante una prueba breve. Eso no la deja lista para producción. [Condiciones y registro completo](VALIDATION.md#aws-test--2026-12-26)
-
 ## Alcance
 
 **Esto es una demostración con datos ficticios.** Los recursos, precios y resultados son ejemplos. No provienen de un cliente y este repositorio no presenta ahorros obtenidos.
@@ -194,7 +180,7 @@ Las mismas comprobaciones se ejecutan en cada cambio.
 
 ## Contacto
 
-**Siguiente paso: una revisión de tus costos en AWS.** Puede empezar con un solo cambio. El resultado puede ser una lista de supuestos, la comparación de escenarios y una propuesta concreta para decidir. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica qué gasto te preocupa, qué datos de costos tienes y quién toma la decisión.
+**Siguiente paso: una revisión de tus costos en AWS.** Puede empezar con un solo cambio. El resultado puede ser una lista de supuestos, la comparación de escenarios y una propuesta concreta para decidir. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) e indica qué gasto te preocupa, qué datos de costos tienes y quién toma la decisión.
 
 Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye un servicio gestionado ni un acuerdo de nivel de servicio (SLA). El proyecto es independiente y no está afiliado a AWS ni avalado por AWS.
 
@@ -204,7 +190,7 @@ Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye 
 
 ## Autor
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 
