@@ -1,28 +1,30 @@
 <div align="center">
 
-<a href="https://github.com/griffin-it-consulting"><img src="assets/banner.es.png" alt="AWS Intelligent FinOps &amp; Terraform Optimizer" width="100%"></a>
+<a href="https://github.com/griffin-it-consulting"><img src="assets/banner.es.png" alt="AWS 06/07 · AWS Intelligent FinOps &amp; Terraform Optimizer" width="100%"></a>
 
 # AWS Intelligent FinOps & Terraform Optimizer
 
-**Comparar escenarios de gasto en Terraform y comprobar el cálculo con un conjunto de costos conocido.**
+**¿Coinciden Athena y DynamoDB al calcular el costo de una misma carga de prueba?**
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/workflows/local-validation.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/workflows/local-validation.yml)
 
-[Evidencia (6)](#probada-en-aws) &nbsp;·&nbsp; [Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
+[English](README.md) · [Evidencia (6)](#probada-en-aws) · [Arquitectura](#arquitectura) · [Pruébala](#pruébala) · [Alcance](#alcance) · [Contacto](#contacto)
 
 </div>
 
 ## Probada en AWS
 
+**Prueba parcial en AWS.** Athena y DynamoDB coincidieron en **USD 146** con los mismos datos ficticios. [Captura](assets/aws-test/01-despliegue-y-pruebas.png)
+
 26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`eb73533`](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/eb73533f5aa4aa0df5492d67f8436b4481774e4b)
 
-| Control | Evidencia | Fuente |
-| --- | --- | --- |
-| Prueba | Athena y DynamoDB coincidieron en USD 146 con datos ficticios. | [Captura](assets/aws-test/01-despliegue-y-pruebas.png) |
-| Resultado | Se probaron 6 de 7 componentes por separado. El importe es de prueba. | [Registro](VALIDATION.md#aws-test--2026-12-26) |
-| Retiro | 36 recursos creados y 36 eliminados con Terraform. | [Captura](assets/aws-test/06-eliminado-y-comprobado.png) |
-| Seguridad | Dependencias y Terraform. El informe de referencia documenta 20 comprobaciones fallidas en Checkov. | [Análisis](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/52077176491) · [Hallazgos](docs/SCAN-FINDINGS.md) |
-| Límite | Falló la creación del monitor de anomalías porque ya existía uno del mismo tipo. No se midió ahorro real. | [Alcance](#alcance) |
+| Control | Resultado y evidencia |
+| --- | --- |
+| **Cobertura** | Se probaron 6 de 7 componentes por separado. [Registro](VALIDATION.md#aws-test--2026-12-26) |
+| **Retiro** | 36 recursos creados y 36 eliminados con Terraform. [Captura](assets/aws-test/06-eliminado-y-comprobado.png) |
+| **Seguridad** | Dependencias y Terraform. El informe de referencia documenta 20 comprobaciones fallidas en Checkov. [Análisis](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/52077176491) · [Hallazgos](docs/SCAN-FINDINGS.md) |
+
+> **Límite de la prueba.** Falló la creación del monitor de anomalías porque ya existía uno del mismo tipo. No se midió ahorro real. [Alcance](#alcance)
 
 [Abrir en modo cine (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-intelligent-finops) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
 
@@ -151,6 +153,8 @@ Es un ejemplo completo, con datos ficticios, de cómo convertir una idea de ahor
 
 ## Pruébala
 
+Compara escenarios de costo en el panel local. La comparación en AWS usó datos ficticios en una prueba independiente.
+
 <details>
 <summary><b>Reproducir la prueba local paso a paso</b></summary>
 
@@ -193,6 +197,8 @@ El escenario supone además USD 350 de costos iniciales. **Son precios inventado
 
 ## Alcance
 
+[Registro completo de validación](VALIDATION.md) · Cobertura, riesgos y comprobaciones pendientes
+
 <details>
 <summary><b>Cobertura, validaciones anteriores y limitaciones</b></summary>
 
@@ -223,28 +229,38 @@ Las mismas comprobaciones se ejecutan en cada cambio.
 
 **Costos y seguridad.** Ejecutarla en tu computador no genera cargos de AWS, y las operaciones en la nube están bloqueadas. Trata los archivos y propuestas como confidenciales: el filtro oculta valores por el nombre del campo y puede pasar por alto un secreto. Ningún cálculo garantiza un ahorro. Un cambio real exige revisar rendimiento, seguridad y riesgo de reemplazo. [Seguridad](SECURITY.md)
 
-[Registro completo de validación](VALIDATION.md)
-
 </details>
 
 ## Contacto
 
-**Siguiente paso: una revisión de tus costos en AWS.** Puede empezar con un solo cambio. El resultado puede ser una lista de supuestos, la comparación de escenarios y una propuesta concreta para decidir. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) e indica qué gasto te preocupa, qué datos de costos tienes y quién toma la decisión.
+Elige una carga de trabajo e indica un rango de costo y el cambio que quieres evaluar.
 
-Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye un servicio gestionado ni un acuerdo de nivel de servicio (SLA). El proyecto es independiente y no está afiliado a AWS ni avalado por AWS.
+**[Solicitar una revisión](https://griffin-it-consulting.github.io/?lang=es#contacto)** · [Email](mailto:emanuelgm1998@gmail.com)
 
-[Piloto propuesto](COMMERCIAL-BRIEF.es.md) · [Comparar las demostraciones AWS](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md) · [Versión 0.1.0 (preliminar)](https://github.com/griffin-it-consulting/aws-intelligent-finops/releases/tag/v0.1.0-development)
+[Piloto propuesto](COMMERCIAL-BRIEF.es.md) · [Comparar soluciones](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md) · [Versión 0.1.0 (preliminar)](https://github.com/griffin-it-consulting/aws-intelligent-finops/releases/tag/v0.1.0-development)
 
 **Licencia.** [Solo evaluación](LICENSE). Puedes leer el código y probarlo para evaluarlo. El uso comercial, el uso en producción y la redistribución requieren un acuerdo escrito con el autor. No es una licencia de código abierto.
 
+Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye un servicio gestionado ni un acuerdo de nivel de servicio (SLA). El proyecto es independiente y no está afiliado a AWS ni avalado por AWS.
+
 ## Autor
 
-**Emanuel G.Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
+**Emanuel G.Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) · [Griffin IT Consulting](https://griffin-it-consulting.github.io/?lang=es)
 
-<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
+<p>
+<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" alt="" height="30" align="middle">&nbsp; AWS Certified Developer – Associate</a><br>
+<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" alt="" height="30" align="middle">&nbsp; CompTIA Security+ ce</a><br>
+<a href="https://www.credly.com/badges/f972389d-ac86-4ac6-8838-763461348dc6"><img src="assets/amd-rocm-associate.png" alt="" height="30" align="middle">&nbsp; AMD ROCm Certified Associate</a>
+</p>
+
+<p>
+<a href="https://www.credly.com/users/emanuel-gonzalez-michea/badges/credly"><img src="assets/credly.png" alt="Credly by Pearson" height="17" align="middle"></a>
+</p>
+
+---
 
 <div align="center">
 
-Más demostraciones: [Cloud Security](https://github.com/griffin-it-consulting/aws-cloud-security-platform/blob/main/README.es.md) &nbsp;·&nbsp; [Container Platform](https://github.com/griffin-it-consulting/aws-container-platform/blob/main/README.es.md) &nbsp;·&nbsp; [Ver todas](https://github.com/griffin-it-consulting)
+[05 · Cloud Security & CSPM](https://github.com/griffin-it-consulting/aws-cloud-security-platform/blob/main/README.es.md) &nbsp; → &nbsp; **06 / 07** &nbsp; → &nbsp; [07 · Business Automation](https://github.com/griffin-it-consulting/aws-ai-business-automation/blob/main/README.es.md)
 
 </div>
