@@ -8,9 +8,53 @@
 
 [![Check status](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/workflows/local-validation.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/workflows/local-validation.yml)
 
-[Test evidence](#tested-in-aws) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
+[Test evidence (6)](#tested-in-aws) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
 
 </div>
+
+## Tested in AWS
+
+**Athena returned the expected USD 146 from synthetic data.** DynamoDB recorded the same amount. Six of seven components ran independently. Component 04 failed because an anomaly monitor of that type already existed. The figure is a test value, not an actual bill or savings.
+
+26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`eb73533`](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/eb73533f5aa4aa0df5492d67f8436b4481774e4b)
+
+![CloudShell shows 146 in Athena and DynamoDB and an error creating the anomaly monitor.](assets/aws-test/01-despliegue-y-pruebas.png)
+
+<table>
+<tr>
+<td valign="top"><a href="assets/aws-test/02-panel-en-cloudfront.png"><img alt="Dashboard on CloudFront, fictitious data" width="400" src="assets/aws-test/02-panel-en-cloudfront.png"></a><br><sub>Dashboard on CloudFront, fictitious data</sub></td>
+<td valign="top"><a href="assets/aws-test/04-datos-dynamodb.png"><img alt="Fictitious analysis in DynamoDB" width="400" src="assets/aws-test/04-datos-dynamodb.png"></a><br><sub>Fictitious analysis in DynamoDB</sub></td>
+</tr>
+</table>
+
+[Web gallery (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-intelligent-finops) · [Full-size screenshot](assets/aws-test/01-despliegue-y-pruebas.png) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
+
+**GitHub Actions** · [Synthetic analysis and mock Terraform tests](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/51960448827) · [ba60d4a](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/ba60d4ae73b474475537a575bb322de3de135529)
+
+These checks deploy no resources. The CloudShell screenshot records a separate test.
+
+<details>
+<summary><b>View results and test scope</b></summary>
+
+| What was tested | Result |
+| --- | --- |
+| Cost query | Athena read a fictitious cost file and returned the expected USD 146 |
+| Storage and queue | DynamoDB stored the fictitious analysis and SQS delivered the message |
+| Dashboard | Served by CloudFront over HTTPS. Opening the bucket directly returned 403 |
+| Alarm | Created and in the OK state |
+| Removal | 36 resources created and 36 deleted |
+
+The test used demo data in the author’s AWS account. The environment was taken down the same day. The validation record lists test-specific settings and cleanup details.
+
+The fix allows reuse of the existing monitor. It passed mock tests and still needs verification in AWS.
+
+**Additional screenshots**
+
+- [Buckets](assets/aws-test/03-buckets.png)
+- [CloudFront distribution](assets/aws-test/05-cloudfront.png)
+- [Resource cleanup and final checks](assets/aws-test/06-eliminado-y-comprobado.png)
+
+</details>
 
 ## The problem
 
@@ -38,43 +82,6 @@ It is a worked example, using fictitious data, of how a cost-saving idea becomes
 ![Local dashboard with fictitious data](assets/dashboard.png)
 
 <div align="center"><sub>The demonstration's own dashboard, with fictitious data. It is not the AWS console.</sub></div>
-
-## Tested in AWS
-
-**Athena returned the expected USD 146 from synthetic data.** DynamoDB recorded the same amount. Six of seven components ran independently. Component 04 failed because an anomaly monitor of that type already existed. The figure is a test value, not an actual bill or savings.
-
-26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`eb73533`](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/eb73533f5aa4aa0df5492d67f8436b4481774e4b)
-
-![CloudShell shows 146 in Athena and DynamoDB and an error creating the anomaly monitor.](assets/aws-test/01-despliegue-y-pruebas.png)
-
-[Full-size screenshot](assets/aws-test/01-despliegue-y-pruebas.png) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
-
-**GitHub Actions** · [Synthetic analysis and mock Terraform tests](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/51960448827) · [ba60d4a](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/ba60d4ae73b474475537a575bb322de3de135529)
-
-These checks deploy no resources. The CloudShell screenshot records a separate test.
-
-<details>
-<summary><b>Results and supporting screenshots (5)</b></summary>
-
-| What was tested | Result |
-| --- | --- |
-| Cost query | Athena read a fictitious cost file and returned the expected USD 146 |
-| Storage and queue | DynamoDB stored the fictitious analysis and SQS delivered the message |
-| Dashboard | Served by CloudFront over HTTPS. Opening the bucket directly returned 403 |
-| Alarm | Created and in the OK state |
-| Removal | 36 resources created and 36 deleted |
-
-The test used demo data in the author’s AWS account. The environment was taken down the same day. The validation record lists test-specific settings and cleanup details.
-
-The fix allows reuse of the existing monitor. It passed mock tests and still needs verification in AWS.
-
-- [Dashboard on CloudFront, fictitious data](assets/aws-test/02-panel-en-cloudfront.png)
-- [Buckets](assets/aws-test/03-buckets.png)
-- [Fictitious analysis in DynamoDB](assets/aws-test/04-datos-dynamodb.png)
-- [CloudFront distribution](assets/aws-test/05-cloudfront.png)
-- [Resource cleanup and final checks](assets/aws-test/06-eliminado-y-comprobado.png)
-
-</details>
 
 ## Try it
 

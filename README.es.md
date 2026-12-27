@@ -8,9 +8,53 @@
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/workflows/local-validation.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/workflows/local-validation.yml)
 
-[Evidencia](#probada-en-aws) &nbsp;·&nbsp; [Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
+[Evidencia (6)](#probada-en-aws) &nbsp;·&nbsp; [Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
 
 </div>
+
+## Probada en AWS
+
+**Athena devolvió los 146 USD previstos con datos ficticios.** DynamoDB registró el mismo importe. Se probaron seis de los siete componentes por separado. El monitor de anomalías del componente 04 falló porque ya existía uno del mismo tipo. El importe corresponde al ejemplo, no a una factura ni a un ahorro real.
+
+26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`eb73533`](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/eb73533f5aa4aa0df5492d67f8436b4481774e4b)
+
+![CloudShell muestra el resultado 146 de Athena y DynamoDB y el error al crear el monitor de anomalías.](assets/aws-test/01-despliegue-y-pruebas.png)
+
+<table>
+<tr>
+<td valign="top"><a href="assets/aws-test/02-panel-en-cloudfront.png"><img alt="Panel en CloudFront, datos ficticios" width="400" src="assets/aws-test/02-panel-en-cloudfront.png"></a><br><sub>Panel en CloudFront, datos ficticios</sub></td>
+<td valign="top"><a href="assets/aws-test/04-datos-dynamodb.png"><img alt="Análisis ficticio en DynamoDB" width="400" src="assets/aws-test/04-datos-dynamodb.png"></a><br><sub>Análisis ficticio en DynamoDB</sub></td>
+</tr>
+</table>
+
+[Galería web (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-intelligent-finops) · [Ampliar captura](assets/aws-test/01-despliegue-y-pruebas.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
+
+**GitHub Actions** · [Análisis con datos sintéticos y pruebas de Terraform simuladas](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/51960448827) · [ba60d4a](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/ba60d4ae73b474475537a575bb322de3de135529)
+
+Estas comprobaciones no despliegan recursos. La captura de CloudShell corresponde a una prueba independiente.
+
+<details>
+<summary><b>Ver resultados y alcance de la prueba</b></summary>
+
+| Qué se probó | Resultado |
+| --- | --- |
+| Consulta de costos | Athena leyó un archivo de costos ficticio y devolvió los 146 USD esperados |
+| Datos y cola | DynamoDB guardó el análisis ficticio y SQS entregó el mensaje |
+| Panel | Servido por CloudFront con HTTPS. Abrir el bucket directamente devolvió 403 |
+| Alarma | Creada y en estado OK |
+| Eliminación | 36 recursos creados y 36 eliminados |
+
+Prueba temporal en la cuenta del autor con datos de demostración. El entorno se retiró el mismo día. El registro de validación detalla los ajustes de la copia de prueba y los recursos eliminados.
+
+La corrección permite reutilizar el monitor existente. Se verificó con pruebas simuladas y sigue pendiente su validación en AWS.
+
+**Más capturas**
+
+- [Buckets](assets/aws-test/03-buckets.png)
+- [Distribución de CloudFront](assets/aws-test/05-cloudfront.png)
+- [Retiro de recursos y comprobaciones finales](assets/aws-test/06-eliminado-y-comprobado.png)
+
+</details>
 
 ## El problema
 
@@ -38,43 +82,6 @@ Es un ejemplo completo, con datos ficticios, de cómo convertir una idea de ahor
 ![Panel local con datos ficticios](assets/dashboard.png)
 
 <div align="center"><sub>Panel propio de la demostración, con datos ficticios. No es la consola de AWS.</sub></div>
-
-## Probada en AWS
-
-**Athena devolvió los 146 USD previstos con datos ficticios.** DynamoDB registró el mismo importe. Se probaron seis de los siete componentes por separado. El monitor de anomalías del componente 04 falló porque ya existía uno del mismo tipo. El importe corresponde al ejemplo, no a una factura ni a un ahorro real.
-
-26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`eb73533`](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/eb73533f5aa4aa0df5492d67f8436b4481774e4b)
-
-![CloudShell muestra el resultado 146 de Athena y DynamoDB y el error al crear el monitor de anomalías.](assets/aws-test/01-despliegue-y-pruebas.png)
-
-[Ampliar captura](assets/aws-test/01-despliegue-y-pruebas.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
-
-**GitHub Actions** · [Análisis con datos sintéticos y pruebas de Terraform simuladas](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/51960448827) · [ba60d4a](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/ba60d4ae73b474475537a575bb322de3de135529)
-
-Estas comprobaciones no despliegan recursos. La captura de CloudShell corresponde a una prueba independiente.
-
-<details>
-<summary><b>Resultados y capturas adicionales (5)</b></summary>
-
-| Qué se probó | Resultado |
-| --- | --- |
-| Consulta de costos | Athena leyó un archivo de costos ficticio y devolvió los 146 USD esperados |
-| Datos y cola | DynamoDB guardó el análisis ficticio y SQS entregó el mensaje |
-| Panel | Servido por CloudFront con HTTPS. Abrir el bucket directamente devolvió 403 |
-| Alarma | Creada y en estado OK |
-| Eliminación | 36 recursos creados y 36 eliminados |
-
-Prueba temporal en la cuenta del autor con datos de demostración. El entorno se retiró el mismo día. El registro de validación detalla los ajustes de la copia de prueba y los recursos eliminados.
-
-La corrección permite reutilizar el monitor existente. Se verificó con pruebas simuladas y sigue pendiente su validación en AWS.
-
-- [Panel en CloudFront, datos ficticios](assets/aws-test/02-panel-en-cloudfront.png)
-- [Buckets](assets/aws-test/03-buckets.png)
-- [Análisis ficticio en DynamoDB](assets/aws-test/04-datos-dynamodb.png)
-- [Distribución de CloudFront](assets/aws-test/05-cloudfront.png)
-- [Retiro de recursos y comprobaciones finales](assets/aws-test/06-eliminado-y-comprobado.png)
-
-</details>
 
 ## Pruébala
 
