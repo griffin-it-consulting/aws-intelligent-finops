@@ -4,7 +4,7 @@
 
 # AWS Intelligent FinOps & Terraform Optimizer
 
-**Revisa si un cambio para gastar menos en AWS vale la pena, con sus supuestos a la vista, antes de aplicarlo.**
+**Comparar escenarios de gasto en Terraform y comprobar el cálculo con un conjunto de costos conocido.**
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/workflows/local-validation.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/workflows/local-validation.yml)
 
@@ -14,11 +14,24 @@
 
 ## Probada en AWS
 
-**Athena devolvió los 146 USD previstos con datos ficticios.** DynamoDB registró el mismo importe. Se probaron seis de los siete componentes por separado. El monitor de anomalías del componente 04 falló porque ya existía uno del mismo tipo. El importe corresponde al ejemplo, no a una factura ni a un ahorro real.
-
 26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`eb73533`](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/eb73533f5aa4aa0df5492d67f8436b4481774e4b)
 
+| Control | Evidencia | Fuente |
+| --- | --- | --- |
+| Prueba | Athena y DynamoDB coincidieron en USD 146 con datos ficticios. | [Captura](assets/aws-test/01-despliegue-y-pruebas.png) |
+| Resultado | Se probaron 6 de 7 componentes por separado. El importe es de prueba. | [Registro](VALIDATION.md#aws-test--2026-12-26) |
+| Retiro | 36 recursos creados y 36 eliminados con Terraform. | [Captura](assets/aws-test/06-eliminado-y-comprobado.png) |
+| Seguridad | Dependencias y Terraform. El informe de referencia documenta 20 comprobaciones fallidas en Checkov. | [Análisis](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/52077176491) · [Hallazgos](docs/SCAN-FINDINGS.md) |
+| Límite | Falló la creación del monitor de anomalías porque ya existía uno del mismo tipo. No se midió ahorro real. | [Alcance](#alcance) |
+
+[Abrir en modo cine (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-intelligent-finops) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
+
 [![CloudShell muestra el resultado 146 de Athena y DynamoDB y el error al crear el monitor de anomalías.](assets/aws-test/01-despliegue-y-pruebas.png)](https://griffin-it-consulting.github.io/?lang=es#evidence-intelligent-finops)
+
+<details>
+<summary><b>Resultados completos y capturas originales</b></summary>
+
+**Athena devolvió los 146 USD previstos con datos ficticios.** DynamoDB registró el mismo importe. Se probaron seis de los siete componentes por separado. El monitor de anomalías del componente 04 falló porque ya existía uno del mismo tipo. El importe corresponde al ejemplo, no a una factura ni a un ahorro real.
 
 <table>
 <tr>
@@ -26,15 +39,6 @@
 <td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-intelligent-finops/3"><img alt="Análisis ficticio en DynamoDB" width="400" src="assets/aws-test/04-datos-dynamodb.png"></a><br><sub>Análisis ficticio en DynamoDB · <a href="assets/aws-test/04-datos-dynamodb.png">Original</a></sub></td>
 </tr>
 </table>
-
-[Abrir en modo cine (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-intelligent-finops) · [Ampliar captura](assets/aws-test/01-despliegue-y-pruebas.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
-
-**GitHub Actions** · [Análisis con datos sintéticos y pruebas de Terraform simuladas](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/51960448827) · [ba60d4a](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/ba60d4ae73b474475537a575bb322de3de135529)
-
-Estas comprobaciones no despliegan recursos. La captura de CloudShell corresponde a una prueba independiente.
-
-<details>
-<summary><b>Ver resultados y alcance de la prueba</b></summary>
 
 | Qué se probó | Resultado |
 | --- | --- |
@@ -56,69 +60,18 @@ La corrección permite reutilizar el monitor existente. Se verificó con pruebas
 
 </details>
 
-## El problema
+### Verificación en GitHub Actions
 
-La factura de AWS sube y alguien propone usar un servidor más pequeño. Antes de aprobarlo, finanzas y tecnología necesitan responder:
+[Pruebas automatizadas](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/52077176388) · [Seguridad](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/52077176491) · [490b300](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/490b300a7ba7b02c7d89fc5531040e7a88c2cd6d)
 
-- ¿Cuánto cuesta hoy y de dónde sale esa cifra?
-- ¿Cuánto podría bajar, después de descontar lo que cuesta hacer el cambio?
-- ¿Qué costos no se conocen todavía?
-- ¿Qué línea del código cambiaría exactamente?
+<details>
+<summary><b>Ejecución de referencia y metodología</b></summary>
 
-Sin esas respuestas, el ahorro prometido es solo una opinión.
+**GitHub Actions** · [Análisis con datos sintéticos y pruebas de Terraform simuladas](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/51960448827) · [ba60d4a](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/ba60d4ae73b474475537a575bb322de3de135529)
 
-## Qué entrega esta demostración
+Estas comprobaciones no despliegan recursos. La captura de CloudShell corresponde a una prueba independiente.
 
-Es un ejemplo completo, con datos ficticios, de cómo convertir una idea de ahorro en una propuesta que finanzas y tecnología puedan revisar juntas.
-
-| Pregunta | Qué puedes revisar |
-| --- | --- |
-| ¿De dónde sale el costo? | Un informe que muestra el precio y el uso supuestos, y marca lo que se desconoce |
-| ¿Vale la pena el cambio? | Escenarios con costos recurrentes, costo de implementación y retorno de la inversión |
-| ¿Hay evidencia suficiente? | Recomendaciones que piden investigar más cuando faltan métricas |
-| ¿Qué cambiaría? | Una propuesta aparte con la diferencia exacta en Terraform, sin tocar el archivo original |
-| ¿Cómo se reparte un costo compartido? | Un reparto entre equipos que conserva el total hasta el último centavo |
-
-![Panel local con datos ficticios](assets/dashboard.png)
-
-<div align="center"><sub>Panel propio de la demostración, con datos ficticios. No es la consola de AWS.</sub></div>
-
-## Pruébala
-
-Todo esto se ejecuta en tu computador. Necesitas Git, Python 3.10 o posterior, Node.js y npm. No hace falta una cuenta de AWS y no se crea nada en AWS.
-
-**Windows (PowerShell)**
-
-```powershell
-git clone https://github.com/griffin-it-consulting/aws-intelligent-finops.git
-cd aws-intelligent-finops
-.\scripts\install.ps1
-.\.venv\Scripts\python.exe -m finops_platform dashboard
-```
-
-Si PowerShell bloquea el instalador, usa `powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1`. Se aplica solo a ese comando.
-
-**Linux (Bash)**
-
-```bash
-git clone https://github.com/griffin-it-consulting/aws-intelligent-finops.git
-cd aws-intelligent-finops
-bash scripts/install.sh
-.venv/bin/python -m finops_platform dashboard
-```
-
-Abre `http://127.0.0.1:8790` y detén el panel con Ctrl+C. El informe y la propuesta de cambio quedan en `.local/demo`.
-
-El ejemplo compara un servidor ficticio con una alternativa más pequeña:
-
-| Escenario ficticio | USD al mes |
-| --- | ---: |
-| Costo estimado actual (USD 0,20 por hora × 730 horas) | 146 |
-| Reducción bruta posible | 73 |
-| Costos recurrentes del cambio | 5 |
-| Reducción neta posible | 68 |
-
-El escenario supone además USD 350 de costos iniciales. **Son precios inventados para mostrar el cálculo.** No son precios oficiales de AWS ni un ahorro obtenido.
+</details>
 
 ## Arquitectura
 
@@ -164,7 +117,84 @@ python -m pytest -q
 
 </details>
 
+<details>
+<summary><b>Problema, decisiones y entregables</b></summary>
+
+## El problema
+
+La factura de AWS sube y alguien propone usar un servidor más pequeño. Antes de aprobarlo, finanzas y tecnología necesitan responder:
+
+- ¿Cuánto cuesta hoy y de dónde sale esa cifra?
+- ¿Cuánto podría bajar, después de descontar lo que cuesta hacer el cambio?
+- ¿Qué costos no se conocen todavía?
+- ¿Qué línea del código cambiaría exactamente?
+
+Sin esas respuestas, el ahorro prometido es solo una opinión.
+
+## Qué entrega esta demostración
+
+Es un ejemplo completo, con datos ficticios, de cómo convertir una idea de ahorro en una propuesta que finanzas y tecnología puedan revisar juntas.
+
+| Pregunta | Qué puedes revisar |
+| --- | --- |
+| ¿De dónde sale el costo? | Un informe que muestra el precio y el uso supuestos, y marca lo que se desconoce |
+| ¿Vale la pena el cambio? | Escenarios con costos recurrentes, costo de implementación y retorno de la inversión |
+| ¿Hay evidencia suficiente? | Recomendaciones que piden investigar más cuando faltan métricas |
+| ¿Qué cambiaría? | Una propuesta aparte con la diferencia exacta en Terraform, sin tocar el archivo original |
+| ¿Cómo se reparte un costo compartido? | Un reparto entre equipos que conserva el total hasta el último centavo |
+
+![Panel local con datos ficticios](assets/dashboard.png)
+
+<div align="center"><sub>Panel propio de la demostración, con datos ficticios. No es la consola de AWS.</sub></div>
+
+</details>
+
+## Pruébala
+
+<details>
+<summary><b>Reproducir la prueba local paso a paso</b></summary>
+
+Todo esto se ejecuta en tu computador. Necesitas Git, Python 3.10 o posterior, Node.js y npm. No hace falta una cuenta de AWS y no se crea nada en AWS.
+
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/griffin-it-consulting/aws-intelligent-finops.git
+cd aws-intelligent-finops
+.\scripts\install.ps1
+.\.venv\Scripts\python.exe -m finops_platform dashboard
+```
+
+Si PowerShell bloquea el instalador, usa `powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1`. Se aplica solo a ese comando.
+
+**Linux (Bash)**
+
+```bash
+git clone https://github.com/griffin-it-consulting/aws-intelligent-finops.git
+cd aws-intelligent-finops
+bash scripts/install.sh
+.venv/bin/python -m finops_platform dashboard
+```
+
+Abre `http://127.0.0.1:8790` y detén el panel con Ctrl+C. El informe y la propuesta de cambio quedan en `.local/demo`.
+
+El ejemplo compara un servidor ficticio con una alternativa más pequeña:
+
+| Escenario ficticio | USD al mes |
+| --- | ---: |
+| Costo estimado actual (USD 0,20 por hora × 730 horas) | 146 |
+| Reducción bruta posible | 73 |
+| Costos recurrentes del cambio | 5 |
+| Reducción neta posible | 68 |
+
+El escenario supone además USD 350 de costos iniciales. **Son precios inventados para mostrar el cálculo.** No son precios oficiales de AWS ni un ahorro obtenido.
+
+</details>
+
 ## Alcance
+
+<details>
+<summary><b>Cobertura, validaciones anteriores y limitaciones</b></summary>
 
 **Esto es una demostración con datos ficticios.** Los recursos, precios y resultados son ejemplos. No provienen de un cliente y este repositorio no presenta ahorros obtenidos.
 
@@ -195,6 +225,8 @@ Las mismas comprobaciones se ejecutan en cada cambio.
 
 [Registro completo de validación](VALIDATION.md)
 
+</details>
+
 ## Contacto
 
 **Siguiente paso: una revisión de tus costos en AWS.** Puede empezar con un solo cambio. El resultado puede ser una lista de supuestos, la comparación de escenarios y una propuesta concreta para decidir. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) e indica qué gasto te preocupa, qué datos de costos tienes y quién toma la decisión.
@@ -207,7 +239,7 @@ Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye 
 
 ## Autor
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
+**Emanuel G.Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 

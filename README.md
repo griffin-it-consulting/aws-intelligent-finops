@@ -4,7 +4,7 @@
 
 # AWS Intelligent FinOps & Terraform Optimizer
 
-**Check whether a change to spend less on AWS is worth it, with its assumptions in plain sight, before you apply it.**
+**Compare Terraform cost scenarios and verify the calculation against a known dataset.**
 
 [![Check status](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/workflows/local-validation.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/workflows/local-validation.yml)
 
@@ -14,11 +14,24 @@
 
 ## Tested in AWS
 
-**Athena returned the expected USD 146 from synthetic data.** DynamoDB recorded the same amount. Six of seven components ran independently. Component 04 failed because an anomaly monitor of that type already existed. The figure is a test value, not an actual bill or savings.
-
 26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`eb73533`](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/eb73533f5aa4aa0df5492d67f8436b4481774e4b)
 
+| Check | Evidence | Source |
+| --- | --- | --- |
+| Test | Athena and DynamoDB agreed on USD 146 using synthetic data. | [Screenshot](assets/aws-test/01-despliegue-y-pruebas.png) |
+| Result | Six of seven components were tested separately. The amount is a test value. | [Record](VALIDATION.md#aws-test--2026-12-26) |
+| Cleanup | 36 resources created and 36 removed with Terraform. | [Screenshot](assets/aws-test/06-eliminado-y-comprobado.png) |
+| Security | Dependencies and Terraform. The reference report documents 20 failed Checkov checks. | [Scan](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/52077176491) · [Findings](docs/SCAN-FINDINGS.md) |
+| Limit | An existing anomaly monitor of the same type blocked creation. Actual savings were not measured. | [Scope](#scope) |
+
+[Open in cinema mode (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-intelligent-finops) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
+
 [![CloudShell shows 146 in Athena and DynamoDB and an error creating the anomaly monitor.](assets/aws-test/01-despliegue-y-pruebas.png)](https://griffin-it-consulting.github.io/?lang=en#evidence-intelligent-finops)
+
+<details>
+<summary><b>Full results and original screenshots</b></summary>
+
+**Athena returned the expected USD 146 from synthetic data.** DynamoDB recorded the same amount. Six of seven components ran independently. Component 04 failed because an anomaly monitor of that type already existed. The figure is a test value, not an actual bill or savings.
 
 <table>
 <tr>
@@ -26,15 +39,6 @@
 <td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-intelligent-finops/3"><img alt="Fictitious analysis in DynamoDB" width="400" src="assets/aws-test/04-datos-dynamodb.png"></a><br><sub>Fictitious analysis in DynamoDB · <a href="assets/aws-test/04-datos-dynamodb.png">Original</a></sub></td>
 </tr>
 </table>
-
-[Open in cinema mode (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-intelligent-finops) · [Full-size screenshot](assets/aws-test/01-despliegue-y-pruebas.png) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
-
-**GitHub Actions** · [Synthetic analysis and mock Terraform tests](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/51960448827) · [ba60d4a](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/ba60d4ae73b474475537a575bb322de3de135529)
-
-These checks deploy no resources. The CloudShell screenshot records a separate test.
-
-<details>
-<summary><b>View results and test scope</b></summary>
 
 | What was tested | Result |
 | --- | --- |
@@ -56,69 +60,18 @@ The fix allows reuse of the existing monitor. It passed mock tests and still nee
 
 </details>
 
-## The problem
+### GitHub Actions verification
 
-The AWS bill is growing and someone suggests a smaller server. Before approving it, finance and engineering need answers:
+[Automated checks](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/52077176388) · [Security](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/52077176491) · [490b300](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/490b300a7ba7b02c7d89fc5531040e7a88c2cd6d)
 
-- What does it cost today, and where does that figure come from?
-- How much could it drop, after paying for the change itself?
-- Which costs are still unknown?
-- Exactly which line of code would change?
+<details>
+<summary><b>Reference run and methodology</b></summary>
 
-Without those answers, the promised saving is only an opinion.
+**GitHub Actions** · [Synthetic analysis and mock Terraform tests](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/51960448827) · [ba60d4a](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/ba60d4ae73b474475537a575bb322de3de135529)
 
-## What this demonstration delivers
+These checks deploy no resources. The CloudShell screenshot records a separate test.
 
-It is a worked example, using fictitious data, of how a cost-saving idea becomes a proposal that finance and engineering can review together.
-
-| Question | What you can look at |
-| --- | --- |
-| Where does the cost come from? | A report showing the assumed price and usage, with unknowns marked |
-| Is the change worth it? | Scenarios with recurring costs, implementation cost and return on investment |
-| Is there enough evidence? | Recommendations that ask for more investigation when metrics are missing |
-| What would change? | A separate proposal with the exact Terraform difference, leaving the original file untouched |
-| How is a shared cost split? | A split between teams that preserves the total to the last cent |
-
-![Local dashboard with fictitious data](assets/dashboard.png)
-
-<div align="center"><sub>The demonstration's own dashboard, with fictitious data. It is not the AWS console.</sub></div>
-
-## Try it
-
-Everything here runs on your computer. You need Git, Python 3.10 or later, Node.js and npm. No AWS account is needed and nothing is created in AWS.
-
-**Windows (PowerShell)**
-
-```powershell
-git clone https://github.com/griffin-it-consulting/aws-intelligent-finops.git
-cd aws-intelligent-finops
-.\scripts\install.ps1
-.\.venv\Scripts\python.exe -m finops_platform dashboard
-```
-
-If PowerShell blocks the installer, run `powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1`. It applies only to that command.
-
-**Linux (Bash)**
-
-```bash
-git clone https://github.com/griffin-it-consulting/aws-intelligent-finops.git
-cd aws-intelligent-finops
-bash scripts/install.sh
-.venv/bin/python -m finops_platform dashboard
-```
-
-Open `http://127.0.0.1:8790` and stop the dashboard with Ctrl+C. The report and the change proposal are saved in `.local/demo`.
-
-The example compares a fictitious server with a smaller alternative:
-
-| Fictitious scenario | USD per month |
-| --- | ---: |
-| Current estimated cost (USD 0.20 per hour × 730 hours) | 146 |
-| Possible gross reduction | 73 |
-| Recurring costs of the change | 5 |
-| Possible net reduction | 68 |
-
-The scenario also assumes USD 350 of upfront costs. **These prices are invented to show the calculation.** They are not official AWS prices or an achieved saving.
+</details>
 
 ## Architecture
 
@@ -164,7 +117,84 @@ python -m pytest -q
 
 </details>
 
+<details>
+<summary><b>Problem, decisions and deliverables</b></summary>
+
+## The problem
+
+The AWS bill is growing and someone suggests a smaller server. Before approving it, finance and engineering need answers:
+
+- What does it cost today, and where does that figure come from?
+- How much could it drop, after paying for the change itself?
+- Which costs are still unknown?
+- Exactly which line of code would change?
+
+Without those answers, the promised saving is only an opinion.
+
+## What this demonstration delivers
+
+It is a worked example, using fictitious data, of how a cost-saving idea becomes a proposal that finance and engineering can review together.
+
+| Question | What you can look at |
+| --- | --- |
+| Where does the cost come from? | A report showing the assumed price and usage, with unknowns marked |
+| Is the change worth it? | Scenarios with recurring costs, implementation cost and return on investment |
+| Is there enough evidence? | Recommendations that ask for more investigation when metrics are missing |
+| What would change? | A separate proposal with the exact Terraform difference, leaving the original file untouched |
+| How is a shared cost split? | A split between teams that preserves the total to the last cent |
+
+![Local dashboard with fictitious data](assets/dashboard.png)
+
+<div align="center"><sub>The demonstration's own dashboard, with fictitious data. It is not the AWS console.</sub></div>
+
+</details>
+
+## Try it
+
+<details>
+<summary><b>Run the local test step by step</b></summary>
+
+Everything here runs on your computer. You need Git, Python 3.10 or later, Node.js and npm. No AWS account is needed and nothing is created in AWS.
+
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/griffin-it-consulting/aws-intelligent-finops.git
+cd aws-intelligent-finops
+.\scripts\install.ps1
+.\.venv\Scripts\python.exe -m finops_platform dashboard
+```
+
+If PowerShell blocks the installer, run `powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1`. It applies only to that command.
+
+**Linux (Bash)**
+
+```bash
+git clone https://github.com/griffin-it-consulting/aws-intelligent-finops.git
+cd aws-intelligent-finops
+bash scripts/install.sh
+.venv/bin/python -m finops_platform dashboard
+```
+
+Open `http://127.0.0.1:8790` and stop the dashboard with Ctrl+C. The report and the change proposal are saved in `.local/demo`.
+
+The example compares a fictitious server with a smaller alternative:
+
+| Fictitious scenario | USD per month |
+| --- | ---: |
+| Current estimated cost (USD 0.20 per hour × 730 hours) | 146 |
+| Possible gross reduction | 73 |
+| Recurring costs of the change | 5 |
+| Possible net reduction | 68 |
+
+The scenario also assumes USD 350 of upfront costs. **These prices are invented to show the calculation.** They are not official AWS prices or an achieved saving.
+
+</details>
+
 ## Scope
+
+<details>
+<summary><b>Coverage, previous checks and limitations</b></summary>
 
 **This is a demonstration with fictitious data.** The resources, prices and results are examples. They do not come from a client, and this repository reports no achieved savings.
 
@@ -195,6 +225,8 @@ The same checks run on every change.
 
 [Full validation record](VALIDATION.md)
 
+</details>
+
 ## Contact
 
 **Next step: a review of your AWS costs.** It can start with a single change. The result can be a list of assumptions, a comparison of scenarios and one concrete proposal to decide on. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) and say which spending worries you, what cost data you have and who makes the decision.
@@ -207,7 +239,7 @@ Scope, price and support are agreed separately. This repository does not include
 
 ## Author
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
+**Emanuel G.Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 
