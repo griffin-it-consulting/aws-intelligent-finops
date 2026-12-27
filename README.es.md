@@ -18,16 +18,16 @@
 
 26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`eb73533`](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/eb73533f5aa4aa0df5492d67f8436b4481774e4b)
 
-![CloudShell muestra el resultado 146 de Athena y DynamoDB y el error al crear el monitor de anomalías.](assets/aws-test/01-despliegue-y-pruebas.png)
+[![CloudShell muestra el resultado 146 de Athena y DynamoDB y el error al crear el monitor de anomalías.](assets/aws-test/01-despliegue-y-pruebas.png)](https://griffin-it-consulting.github.io/?lang=es#evidence-intelligent-finops)
 
 <table>
 <tr>
-<td valign="top"><a href="assets/aws-test/02-panel-en-cloudfront.png"><img alt="Panel en CloudFront, datos ficticios" width="400" src="assets/aws-test/02-panel-en-cloudfront.png"></a><br><sub>Panel en CloudFront, datos ficticios</sub></td>
-<td valign="top"><a href="assets/aws-test/04-datos-dynamodb.png"><img alt="Análisis ficticio en DynamoDB" width="400" src="assets/aws-test/04-datos-dynamodb.png"></a><br><sub>Análisis ficticio en DynamoDB</sub></td>
+<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-intelligent-finops/2"><img alt="Panel en CloudFront, datos ficticios" width="400" src="assets/aws-test/02-panel-en-cloudfront.png"></a><br><sub>Panel en CloudFront, datos ficticios · <a href="assets/aws-test/02-panel-en-cloudfront.png">Original</a></sub></td>
+<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-intelligent-finops/3"><img alt="Análisis ficticio en DynamoDB" width="400" src="assets/aws-test/04-datos-dynamodb.png"></a><br><sub>Análisis ficticio en DynamoDB · <a href="assets/aws-test/04-datos-dynamodb.png">Original</a></sub></td>
 </tr>
 </table>
 
-[Galería web (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-intelligent-finops) · [Ampliar captura](assets/aws-test/01-despliegue-y-pruebas.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
+[Abrir en modo cine (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-intelligent-finops) · [Ampliar captura](assets/aws-test/01-despliegue-y-pruebas.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
 
 **GitHub Actions** · [Análisis con datos sintéticos y pruebas de Terraform simuladas](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/51960448827) · [ba60d4a](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/ba60d4ae73b474475537a575bb322de3de135529)
 
