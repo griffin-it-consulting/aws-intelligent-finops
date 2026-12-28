@@ -14,33 +14,58 @@
 
 ## Probada en AWS
 
-**Prueba parcial en AWS.** Athena y DynamoDB coincidieron en **USD 146** con los mismos datos ficticios. [Captura](assets/aws-test/01-despliegue-y-pruebas.png)
+**Prueba parcial en AWS.** Athena y DynamoDB coincidieron en **USD 146** con los mismos datos ficticios.
 
 26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`eb73533`](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/eb73533f5aa4aa0df5492d67f8436b4481774e4b)
 
-| Control | Resultado y evidencia |
-| --- | --- |
-| **Cobertura** | Se probaron 6 de 7 componentes por separado. [Registro](VALIDATION.md#aws-test--2026-12-26) |
-| **Retiro** | 36 recursos creados y 36 eliminados con Terraform. [Captura](assets/aws-test/06-eliminado-y-comprobado.png) |
-| **Seguridad** | Dependencias y Terraform. El informe de referencia documenta 20 comprobaciones fallidas en Checkov. [Análisis](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/52077176491) · [Hallazgos](docs/SCAN-FINDINGS.md) |
+<p><a href="assets/aws-test/01-despliegue-y-pruebas.png">
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/evidence-mobile-es.svg">
+    <img src="assets/evidence-es.svg" width="100%" alt="Resumen de la prueba · PRUEBA PARCIAL · 146 USD importe simulado. Amazon Athena 146 USD. DynamoDB 146 USD. Monitor de anomalías Error al crear.">
+  </picture>
+</a></p>
+
+[Captura original · 1305 × 755](https://raw.githubusercontent.com/griffin-it-consulting/aws-intelligent-finops/main/assets/aws-test/01-despliegue-y-pruebas.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-intelligent-finops) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
+
+<details>
+<summary><b>Ver las 6 capturas originales</b></summary>
+
+**01 · Consulta de costos y error del monitor**
+
+[![CloudShell muestra el resultado 146 de Athena y DynamoDB y el error al crear el monitor de anomalías.](assets/aws-test/01-despliegue-y-pruebas.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-intelligent-finops/main/assets/aws-test/01-despliegue-y-pruebas.png)
+
+[PNG · 1305 × 755](assets/aws-test/01-despliegue-y-pruebas.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-intelligent-finops)
+
+**02 · Panel de CloudFront con datos ficticios**
+
+[![Panel de CloudFront con datos ficticios](assets/aws-test/02-panel-en-cloudfront.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-intelligent-finops/main/assets/aws-test/02-panel-en-cloudfront.png)
+
+[PNG · 1305 × 755](assets/aws-test/02-panel-en-cloudfront.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-intelligent-finops/2)
+
+**03 · Análisis de prueba en DynamoDB**
+
+[![Análisis de prueba en DynamoDB](assets/aws-test/04-datos-dynamodb.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-intelligent-finops/main/assets/aws-test/04-datos-dynamodb.png)
+
+[PNG · 1305 × 755](assets/aws-test/04-datos-dynamodb.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-intelligent-finops/3)
+
+**Otras capturas**
+
+- [Buckets](assets/aws-test/03-buckets.png) · 1305 × 755
+- [Distribución de CloudFront](assets/aws-test/05-cloudfront.png) · 1305 × 755
+- [Retiro de recursos y comprobaciones finales](assets/aws-test/06-eliminado-y-comprobado.png) · 1305 × 755
+
+</details>
+
+- **Cobertura** · Se probaron 6 de 7 componentes por separado. [Registro](VALIDATION.md#aws-test--2026-12-26)
+- **Limpieza** · 36 recursos creados y 36 eliminados con Terraform. [Captura](assets/aws-test/06-eliminado-y-comprobado.png)
+- **Seguridad** · Dependencias y Terraform. El informe de referencia documenta 20 comprobaciones fallidas en Checkov. [Análisis](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/52077176491) · [Hallazgos](docs/SCAN-FINDINGS.md)
 
 > **Límite de la prueba.** Falló la creación del monitor de anomalías porque ya existía uno del mismo tipo. No se midió ahorro real. [Alcance](#alcance)
 
-[Abrir en modo cine (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-intelligent-finops) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
-
-[![CloudShell muestra el resultado 146 de Athena y DynamoDB y el error al crear el monitor de anomalías.](assets/aws-test/01-despliegue-y-pruebas.png)](https://griffin-it-consulting.github.io/?lang=es#evidence-intelligent-finops)
-
 <details>
-<summary><b>Resultados completos y capturas originales</b></summary>
+<summary><b>Resultados y condiciones de la prueba</b></summary>
 
 **Athena devolvió los 146 USD previstos con datos ficticios.** DynamoDB registró el mismo importe. Se probaron seis de los siete componentes por separado. El monitor de anomalías del componente 04 falló porque ya existía uno del mismo tipo. El importe corresponde al ejemplo, no a una factura ni a un ahorro real.
-
-<table>
-<tr>
-<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-intelligent-finops/2"><img alt="Panel en CloudFront, datos ficticios" width="400" src="assets/aws-test/02-panel-en-cloudfront.png"></a><br><sub>Panel en CloudFront, datos ficticios · <a href="assets/aws-test/02-panel-en-cloudfront.png">Original</a></sub></td>
-<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-intelligent-finops/3"><img alt="Análisis ficticio en DynamoDB" width="400" src="assets/aws-test/04-datos-dynamodb.png"></a><br><sub>Análisis ficticio en DynamoDB · <a href="assets/aws-test/04-datos-dynamodb.png">Original</a></sub></td>
-</tr>
-</table>
 
 | Qué se probó | Resultado |
 | --- | --- |
@@ -53,12 +78,6 @@
 Prueba temporal en la cuenta del autor con datos de demostración. El entorno se retiró el mismo día. El registro de validación detalla los ajustes de la copia de prueba y los recursos eliminados.
 
 La corrección permite reutilizar el monitor existente. Se verificó con pruebas simuladas y sigue pendiente su validación en AWS.
-
-**Más capturas**
-
-- [Buckets](assets/aws-test/03-buckets.png)
-- [Distribución de CloudFront](assets/aws-test/05-cloudfront.png)
-- [Retiro de recursos y comprobaciones finales](assets/aws-test/06-eliminado-y-comprobado.png)
 
 </details>
 

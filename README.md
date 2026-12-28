@@ -14,33 +14,58 @@
 
 ## Tested in AWS
 
-**Partial AWS test.** Athena and DynamoDB both returned **USD 146** for the same synthetic data. [Screenshot](assets/aws-test/01-despliegue-y-pruebas.png)
+**Partial AWS test.** Athena and DynamoDB both returned **USD 146** for the same synthetic data.
 
 26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`eb73533`](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/eb73533f5aa4aa0df5492d67f8436b4481774e4b)
 
-| Check | Observed result and evidence |
-| --- | --- |
-| **Coverage** | Tested 6 of 7 components individually. [Record](VALIDATION.md#aws-test--2026-12-26) |
-| **Cleanup** | 36 resources created and 36 removed with Terraform. [Screenshot](assets/aws-test/06-eliminado-y-comprobado.png) |
-| **Security** | Dependencies and Terraform. The reference report documents 20 failed Checkov checks. [Scan](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/52077176491) · [Findings](docs/SCAN-FINDINGS.md) |
+<p><a href="assets/aws-test/01-despliegue-y-pruebas.png">
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/evidence-mobile-en.svg">
+    <img src="assets/evidence-en.svg" width="100%" alt="Test summary · PARTIAL TEST · USD 146 simulated cost. Amazon Athena USD 146. DynamoDB USD 146. Anomaly monitor Creation failed.">
+  </picture>
+</a></p>
+
+[Original screenshot · 1305 × 755](https://raw.githubusercontent.com/griffin-it-consulting/aws-intelligent-finops/main/assets/aws-test/01-despliegue-y-pruebas.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-intelligent-finops) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
+
+<details>
+<summary><b>View all 6 original screenshots</b></summary>
+
+**01 · Cost query and monitor error**
+
+[![CloudShell shows 146 in Athena and DynamoDB and an error creating the anomaly monitor.](assets/aws-test/01-despliegue-y-pruebas.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-intelligent-finops/main/assets/aws-test/01-despliegue-y-pruebas.png)
+
+[PNG · 1305 × 755](assets/aws-test/01-despliegue-y-pruebas.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-intelligent-finops)
+
+**02 · CloudFront dashboard with synthetic data**
+
+[![CloudFront dashboard with synthetic data](assets/aws-test/02-panel-en-cloudfront.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-intelligent-finops/main/assets/aws-test/02-panel-en-cloudfront.png)
+
+[PNG · 1305 × 755](assets/aws-test/02-panel-en-cloudfront.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-intelligent-finops/2)
+
+**03 · Sample analysis in DynamoDB**
+
+[![Sample analysis in DynamoDB](assets/aws-test/04-datos-dynamodb.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-intelligent-finops/main/assets/aws-test/04-datos-dynamodb.png)
+
+[PNG · 1305 × 755](assets/aws-test/04-datos-dynamodb.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-intelligent-finops/3)
+
+**More screenshots**
+
+- [Buckets](assets/aws-test/03-buckets.png) · 1305 × 755
+- [CloudFront distribution](assets/aws-test/05-cloudfront.png) · 1305 × 755
+- [Resource cleanup and final checks](assets/aws-test/06-eliminado-y-comprobado.png) · 1305 × 755
+
+</details>
+
+- **Coverage** · Tested 6 of 7 components individually. [Record](VALIDATION.md#aws-test--2026-12-26)
+- **Cleanup** · 36 resources created and 36 removed with Terraform. [Screenshot](assets/aws-test/06-eliminado-y-comprobado.png)
+- **Security** · Dependencies and Terraform. The reference report documents 20 failed Checkov checks. [Scan](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/52077176491) · [Findings](docs/SCAN-FINDINGS.md)
 
 > **Test boundary.** An existing anomaly monitor of the same type blocked creation. Actual savings were not measured. [Scope](#scope)
 
-[Open in cinema mode (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-intelligent-finops) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
-
-[![CloudShell shows 146 in Athena and DynamoDB and an error creating the anomaly monitor.](assets/aws-test/01-despliegue-y-pruebas.png)](https://griffin-it-consulting.github.io/?lang=en#evidence-intelligent-finops)
-
 <details>
-<summary><b>Full results and original screenshots</b></summary>
+<summary><b>Results and test conditions</b></summary>
 
 **Athena returned the expected USD 146 from synthetic data.** DynamoDB recorded the same amount. Six of seven components ran independently. Component 04 failed because an anomaly monitor of that type already existed. The figure is a test value, not an actual bill or savings.
-
-<table>
-<tr>
-<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-intelligent-finops/2"><img alt="Dashboard on CloudFront, fictitious data" width="400" src="assets/aws-test/02-panel-en-cloudfront.png"></a><br><sub>Dashboard on CloudFront, fictitious data · <a href="assets/aws-test/02-panel-en-cloudfront.png">Original</a></sub></td>
-<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-intelligent-finops/3"><img alt="Fictitious analysis in DynamoDB" width="400" src="assets/aws-test/04-datos-dynamodb.png"></a><br><sub>Fictitious analysis in DynamoDB · <a href="assets/aws-test/04-datos-dynamodb.png">Original</a></sub></td>
-</tr>
-</table>
 
 | What was tested | Result |
 | --- | --- |
@@ -53,12 +78,6 @@
 The test used demo data in the author’s AWS account. The environment was taken down the same day. The validation record lists test-specific settings and cleanup details.
 
 The fix allows reuse of the existing monitor. It passed mock tests and still needs verification in AWS.
-
-**Additional screenshots**
-
-- [Buckets](assets/aws-test/03-buckets.png)
-- [CloudFront distribution](assets/aws-test/05-cloudfront.png)
-- [Resource cleanup and final checks](assets/aws-test/06-eliminado-y-comprobado.png)
 
 </details>
 
