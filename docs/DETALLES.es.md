@@ -88,7 +88,7 @@ Estas comprobaciones no despliegan recursos. La captura de CloudShell correspond
 
 ## Arquitectura
 
-![Consulta de costos · datos ficticios. Amazon S3 → Amazon Athena → Resultado. Panel de prueba · distribución independiente. Navegador → CloudFront → S3 privado.](../assets/architecture-es.svg)
+![El estimador local y las pruebas en AWS son independientes. Athena consultó datos ficticios, CloudFront sirvió contenido de S3 y la alarma de cola se configuró por separado.](../assets/architecture-es.svg)
 
 **¿Qué representa el importe mostrado?** Los 146 USD proceden de datos sintéticos. La consulta y el panel se probaron por separado. El componente 04 no completó el despliegue del monitor de anomalías.
 

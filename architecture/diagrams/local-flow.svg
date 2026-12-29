@@ -1,1 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="570" role="img"><title>Implemented local FinOps workflow</title><rect width="1240" height="570" fill="white"/><g font-family="Arial,Helvetica,sans-serif"><text x="40" y="55" fill="#203449" font-size="28" font-weight="700">Local financial analysis and change proposals</text><text x="40" y="90" fill="#657f91" font-size="14">Local demonstration · No AWS connection</text><rect x="40" y="150" width="340" height="130" rx="10" fill="#f4f8fb" stroke="#b5cbd9"/><text x="60" y="187" fill="#203449" font-size="20" font-weight="700">Local input</text><text x="60" y="225" fill="#5c768a" font-size="14">HCL / supplied Plan JSON</text><text x="60" y="253" fill="#5c768a" font-size="13">No provider execution</text><rect x="450" y="150" width="340" height="130" rx="10" fill="#f4f8fb" stroke="#b5cbd9"/><text x="470" y="187" fill="#203449" font-size="20" font-weight="700">Cost dimensions</text><text x="470" y="225" fill="#5c768a" font-size="14">Usage + versioned prices</text><text x="470" y="253" fill="#5c768a" font-size="13">Unknown costs stay unknown</text><rect x="860" y="150" width="340" height="130" rx="10" fill="#f4f8fb" stroke="#b5cbd9"/><text x="880" y="187" fill="#203449" font-size="20" font-weight="700">Financial engines</text><text x="880" y="225" fill="#5c768a" font-size="14">Decimal / ROI / scenarios</text><text x="880" y="253" fill="#5c768a" font-size="13">Synthetic provenance retained</text><rect x="40" y="360" width="340" height="130" rx="10" fill="#f4f8fb" stroke="#b5cbd9"/><text x="60" y="397" fill="#203449" font-size="20" font-weight="700">Isolated proposal</text><text x="60" y="435" fill="#5c768a" font-size="14">Literal edit / AST comparison</text><text x="60" y="463" fill="#5c768a" font-size="13">Original source unchanged</text><rect x="450" y="360" width="340" height="130" rx="10" fill="#f4f8fb" stroke="#b5cbd9"/><text x="470" y="397" fill="#203449" font-size="20" font-weight="700">Review artifacts</text><text x="470" y="435" fill="#5c768a" font-size="14">Diff / hashes / local review</text><text x="470" y="463" fill="#5c768a" font-size="13">No apply authorization</text><rect x="860" y="360" width="340" height="130" rx="10" fill="#f4f8fb" stroke="#b5cbd9"/><text x="880" y="397" fill="#203449" font-size="20" font-weight="700">Dashboard and reports</text><text x="880" y="435" fill="#5c768a" font-size="14">React + loopback Python API</text><text x="880" y="463" fill="#5c768a" font-size="13">Independent local preview</text><g stroke="#55798f" stroke-width="2" fill="none"><path d="M380 215h70m-10-6 10 6-10 6"/><path d="M790 215h70m-10-6 10 6-10 6"/><path d="M1030 280v35H210v45m-6-10 6 10 6-10"/><path d="M380 425h70m-10-6 10 6-10 6"/><path d="M790 425h70m-10-6 10 6-10 6"/></g><text x="40" y="540" font-size="13" fill="#6d8497">Cloud runtime integration remains pending. Local review identities are simulated.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="630" viewBox="0 0 1280 630" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Local financial analysis and change proposals</title>
+<desc id="desc">Unknown costs stay unknown. The original HCL remains unchanged and a local review cannot authorize an apply.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" refX="9" refY="5" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0 L10 5 L0 10 L2.5 5Z" fill="#364A5B"/></marker>
+<symbol id="icon-code" viewBox="0 0 48 48"><g id="code-0" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M25.0518,19.684 L26.9478,20.317 L22.9478,32.317 L21.0518,31.684 L25.0518,19.684 Z M34.6248,25.22 C34.8628,25.409 34.9998,25.697 34.9998,26 C34.9998,26.304 34.8628,26.592 34.6248,26.781 L29.6248,30.781 L28.3748,29.22 L32.3998,26 L28.3748,22.781 L29.6248,21.22 L34.6248,25.22 Z M19.6248,22.781 L15.6008,26 L19.6248,29.22 L18.3748,30.781 L13.3748,26.781 C13.1378,26.592 12.9998,26.304 12.9998,26 C12.9998,25.697 13.1378,25.409 13.3748,25.22 L18.3748,21.22 L19.6248,22.781 Z M9.9998,44 L10.0068,4 L27.9998,4 L27.9998,13 C27.9998,13.552 28.4478,14 28.9998,14 L37.9998,14 L37.9998,44 L9.9998,44 Z M29.9998,5.414 L36.5858,12 L29.9998,12 L29.9998,5.414 Z M39.7068,12.293 L29.7068,2.293 C29.5198,2.105 29.2658,2 28.9998,2 L9.9998,2 C8.8228,2 7.9998,2.822 7.9998,4 L7.9998,44 C7.9998,45.14 8.8598,46 9.9998,46 L37.9998,46 C39.1408,46 39.9998,45.14 39.9998,44 L39.9998,13 C39.9998,12.734 39.8948,12.48 39.7068,12.293 L39.7068,12.293 Z" id="code-1" fill="#232F3D"></path>
+    </g></symbol>
+<symbol id="icon-report" viewBox="0 0 48 48"><g id="report-0" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M13,15 L44,15 L44,10 L13,10 L13,15 Z M35,21 L44,21 L44,17 L35,17 L35,21 Z M35,27 L44,27 L44,23 L35,23 L35,27 Z M35,33 L44,33 L44,29 L35,29 L35,33 Z M35,39 L44,39 L44,35 L35,35 L35,39 Z M13,21 L22,21 L22,17 L13,17 L13,21 Z M24,21 L33,21 L33,17 L24,17 L24,21 Z M24,27 L33,27 L33,23 L24,23 L24,27 Z M24,33 L33,33 L33,29 L24,29 L24,33 Z M24,39 L33,39 L33,35 L24,35 L24,39 Z M13,39 L22,39 L22,35 L13,35 L13,39 Z M13,27 L22,27 L22,23 L13,23 L13,27 Z M13,33 L22,33 L22,29 L13,29 L13,33 Z M4,39 L11,39 L11,17 L4,17 L4,39 Z M4,15 L11,15 L11,10 L4,10 L4,15 Z M45,8 L3,8 C2.447,8 2,8.448 2,9 L2,40 C2,40.552 2.447,41 3,41 L45,41 C45.553,41 46,40.552 46,40 L46,9 C46,8.448 45.553,8 45,8 L45,8 Z" id="report-1" fill="#232F3D"></path>
+    </g></symbol>
+<symbol id="icon-py" viewBox="0 0 48 48"><g id="py-0" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M18.0586,38 L19.9416,38.673 L29.9416,10.673 L28.0586,10 L18.0586,38 Z M45.6316,23.539 L34.6316,14.562 L33.3686,16.111 L43.4206,24.316 L33.3666,32.563 L34.6336,34.109 L45.6336,25.087 C45.8666,24.897 45.9996,24.613 45.9996,24.313 C45.9996,24.013 45.8646,23.729 45.6316,23.539 L45.6316,23.539 Z M4.5796,24.316 L14.6336,32.563 L13.3666,34.109 L2.3666,25.087 C2.1336,24.897 1.9996,24.613 1.9996,24.313 C1.9996,24.013 2.1356,23.729 2.3686,23.539 L13.3686,14.562 L14.6316,16.111 L4.5796,24.316 Z" id="py-1" fill="#232F3D"></path>
+    </g></symbol>
+<symbol id="icon-app" viewBox="0 0 48 48"><g id="app-0" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M37,35 L46,35 L46,37 L37,37 L37,46 L35,46 L35,37 L26,37 L26,35 L35,35 L35,26 L37,26 L37,35 Z M4,44 L20,44 L20,28 L4,28 L4,44 Z M21,26 L3,26 C2.447,26 2,26.448 2,27 L2,45 C2,45.552 2.447,46 3,46 L21,46 C21.553,46 22,45.552 22,45 L22,27 C22,26.448 21.553,26 21,26 L21,26 Z M28,20 L44,20 L44,4 L28,4 L28,20 Z M45,2 L27,2 C26.447,2 26,2.448 26,3 L26,21 C26,21.552 26.447,22 27,22 L45,22 C45.553,22 46,21.552 46,21 L46,3 C46,2.448 45.553,2 45,2 L45,2 Z M4,20 L20,20 L20,4 L4,4 L4,20 Z M21,2 L3,2 C2.447,2 2,2.448 2,3 L2,21 C2,21.552 2.447,22 3,22 L21,22 C21.553,22 22,21.552 22,21 L22,3 C22,2.448 21.553,2 21,2 L21,2 Z" id="app-1" fill="#232F3D"></path>
+    </g></symbol>
+<symbol id="icon-doc" viewBox="0 0 48 48"><g id="doc-0" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M15,20 L28,20 L28,18 L15,18 L15,20 Z M15,34 L28,34 L28,32 L15,32 L15,34 Z M15,27 L32,27 L32,25 L15,25 L15,27 Z M10,44 L10.007,4 L28,4 L28,13 C28,13.552 28.447,14 29,14 L38,14 L38.025,44 L10,44 Z M30,5.414 L36.586,12 L30,12 L30,5.414 Z M39.707,12.293 L29.707,2.293 C29.52,2.105 29.266,2 29,2 L10,2 C8.822,2 8,2.822 8,4 L8,44 C8,45.14 8.859,46 10,46 L38.025,46 C39.151,46 40,45.14 40,44 L40,13 C40,12.735 39.895,12.48 39.707,12.293 L39.707,12.293 Z" id="doc-1" fill="#232F3D"></path>
+    </g></symbol>
+<symbol id="icon-scan" viewBox="0 0 48 48"><g id="scan-0" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M43.2676,43.268 C42.3246,44.212 40.6756,44.212 39.7326,43.268 L29.9606,33.496 C31.3016,32.491 32.4916,31.302 33.4966,29.96 L43.2676,39.732 C44.2426,40.707 44.2426,42.293 43.2676,43.268 M3.9996,19.5 C3.9996,10.953 10.9536,4 19.4996,4 C28.0466,4 34.9996,10.953 34.9996,19.5 C34.9996,28.047 28.0466,35 19.4996,35 C10.9536,35 3.9996,28.047 3.9996,19.5 M44.6816,38.318 L34.6256,28.261 C36.1256,25.681 36.9996,22.694 36.9996,19.5 C36.9996,9.851 29.1496,2 19.4996,2 C9.8506,2 1.9996,9.851 1.9996,19.5 C1.9996,29.149 9.8506,37 19.4996,37 C22.6936,37 25.6816,36.126 28.2616,34.625 L38.3186,44.682 C39.1676,45.532 40.2976,46 41.4996,46 C42.7026,46 43.8316,45.532 44.6816,44.682 C46.4366,42.928 46.4366,40.072 44.6816,38.318 M19.4996,30.5 C13.4346,30.5 8.4996,25.565 8.4996,19.5 C8.4996,13.435 13.4346,8.5 19.4996,8.5 C25.5656,8.5 30.4996,13.435 30.4996,19.5 C30.4996,25.565 25.5656,30.5 19.4996,30.5 M19.4996,6.5 C12.3316,6.5 6.4996,12.331 6.4996,19.5 C6.4996,26.668 12.3316,32.5 19.4996,32.5 C26.6676,32.5 32.4996,26.668 32.4996,19.5 C32.4996,12.331 26.6676,6.5 19.4996,6.5" id="scan-1" fill="#232F3D"></path>
+    </g></symbol>
+<symbol id="icon-log" viewBox="0 0 48 48"><g id="log-0" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M28,41 L35,41 L35,39 L28,39 L28,41 Z M13,41 L26,41 L26,39 L13,39 L13,41 Z M22,36 L35,36 L35,34 L22,34 L22,36 Z M13,36 L20,36 L20,34 L13,34 L13,36 Z M22.948,30.317 L21.052,29.685 L25.052,17.685 L26.948,18.317 L22.948,30.317 Z M34.625,23.22 C34.862,23.41 35,23.697 35,24.001 C35,24.305 34.862,24.592 34.625,24.782 L29.625,28.782 L28.375,27.22 L32.399,24.001 L28.375,20.782 L29.625,19.22 L34.625,23.22 Z M13.375,24.782 C13.138,24.592 13,24.305 13,24.001 C13,23.697 13.138,23.41 13.375,23.22 L18.375,19.22 L19.625,20.782 L15.601,24.001 L19.625,27.22 L18.375,28.782 L13.375,24.782 Z M10,44 L10.007,4 L28,4 L28,13 C28,13.552 28.447,14 29,14 L38,14 L38,44 L10,44 Z M30,5.414 L36.586,12 L30,12 L30,5.414 Z M39.707,12.293 L29.707,2.293 C29.52,2.105 29.266,2 29,2 L10,2 C8.822,2 8,2.822 8,4 L8,44 C8,45.14 8.859,46 10,46 L38,46 C39.141,46 40,45.14 40,44 L40,13 C40,12.735 39.895,12.48 39.707,12.293 L39.707,12.293 Z" id="log-1" fill="#232F3D"></path>
+    </g></symbol>
+<symbol id="icon-auth" viewBox="0 0 48 48"><g id="auth-0" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M22.001,23.7568 C27.408,23.7568 31.808,19.3248 31.808,13.8788 C31.808,8.4318 27.408,3.9998 22.001,3.9998 C16.593,3.9998 12.192,8.4318 12.192,13.8788 C12.192,19.3248 16.593,23.7568 22.001,23.7568 L22.001,23.7568 Z M4.025,43.9998 L28,43.9998 L28,45.9998 L3,45.9998 C2.447,45.9998 2,45.5518 2,44.9998 C2,35.1998 8.545,26.9808 17.318,24.7778 C13.13,22.9498 10.192,18.7548 10.192,13.8788 C10.192,7.3288 15.489,1.9998 22.001,1.9998 C28.511,1.9998 33.808,7.3288 33.808,13.8788 C33.808,18.7528 30.871,22.9478 26.687,24.7758 C27.6,25.0048 28.503,25.2788 29.382,25.6428 C29.56,25.7158 29.734,25.7908 29.908,25.8688 L29.088,27.6938 C28.932,27.6228 28.774,27.5558 28.616,27.4898 C26.512,26.6198 24.285,26.1778 22,26.1778 C12.396,26.1778 4.524,34.0848 4.025,43.9998 L4.025,43.9998 Z M44,36.4998 C44,32.3638 40.636,28.9998 36.5,28.9998 C32.364,28.9998 29,32.3638 29,36.4998 C29,40.6358 32.364,43.9998 36.5,43.9998 C40.636,43.9998 44,40.6358 44,36.4998 L44,36.4998 Z M46,36.4998 C46,41.7378 41.738,45.9998 36.5,45.9998 C31.262,45.9998 27,41.7378 27,36.4998 C27,31.2618 31.262,26.9998 36.5,26.9998 C41.738,26.9998 46,31.2618 46,36.4998 L46,36.4998 Z M40.293,32.8758 L41.707,34.2898 L35.707,40.2898 C35.512,40.4858 35.256,40.5828 35,40.5828 C34.744,40.5828 34.488,40.4858 34.293,40.2898 L31.293,37.2898 L32.707,35.8758 L35,38.1688 L40.293,32.8758 Z" id="auth-1" fill="#232F3D"></path>
+    </g></symbol>
+</defs>
+<rect x="0" y="0" width="1280" height="630" fill="white" stroke="none" stroke-width="1.7"/>
+<text x="30" y="47" font-size="32" font-weight="700" text-anchor="start" fill="#232F3E">Local financial analysis and change proposals</text>
+<text x="1250" y="45" font-size="18" font-weight="700" text-anchor="end" fill="#116B9E">Offline only</text>
+<rect x="28" y="85" width="1224" height="219" fill="#f8fafc" stroke="#667C8B" stroke-width="1.7"/>
+<text x="43" y="110" font-size="19" font-weight="700" text-anchor="start" fill="#232F3E">01   /   Estimate</text>
+<path d="M218 177 L441 177" stroke="#364A5B" stroke-width="2.4" fill="none" marker-end="url(#arrow)"/>
+<text x="330.0" y="164" font-size="17" font-weight="400" text-anchor="middle" fill="#42596A">Parse</text>
+<path d="M528 177 L751 177" stroke="#364A5B" stroke-width="2.4" fill="none" marker-end="url(#arrow)"/>
+<text x="640.0" y="164" font-size="17" font-weight="400" text-anchor="middle" fill="#42596A">Calculate</text>
+<path d="M838 177 L1061 177" stroke="#364A5B" stroke-width="2.4" fill="none" marker-end="url(#arrow)"/>
+<text x="950.0" y="164" font-size="17" font-weight="400" text-anchor="middle" fill="#42596A">Preview</text>
+<g data-service="code">
+<use xlink:href="#icon-code" x="144.0" y="146.0" width="62" height="62"/>
+<text x="175" y="234.0" font-size="21" font-weight="700" text-anchor="middle" fill="#232F3E">HCL or plan JSON</text>
+<text x="175" y="259.0" font-size="18" font-weight="400" text-anchor="middle" fill="#42596A">No provider calls</text>
+</g>
+<g data-service="report">
+<use xlink:href="#icon-report" x="454.0" y="146.0" width="62" height="62"/>
+<text x="485" y="234.0" font-size="21" font-weight="700" text-anchor="middle" fill="#232F3E">Cost dimensions</text>
+<text x="485" y="259.0" font-size="18" font-weight="400" text-anchor="middle" fill="#42596A">Usage + prices</text>
+</g>
+<g data-service="py">
+<use xlink:href="#icon-py" x="764.0" y="146.0" width="62" height="62"/>
+<text x="795" y="234.0" font-size="21" font-weight="700" text-anchor="middle" fill="#232F3E">Decimal arithmetic</text>
+<text x="795" y="259.0" font-size="18" font-weight="400" text-anchor="middle" fill="#42596A">ROI + scenarios</text>
+</g>
+<g data-service="app">
+<use xlink:href="#icon-app" x="1074.0" y="146.0" width="62" height="62"/>
+<text x="1105" y="234.0" font-size="21" font-weight="700" text-anchor="middle" fill="#232F3E">Dashboard</text>
+<text x="1105" y="259.0" font-size="18" font-weight="400" text-anchor="middle" fill="#42596A">Loopback API</text>
+</g>
+<rect x="28" y="330" width="1224" height="219" fill="#F9FAFB" stroke="#566879" stroke-width="1.7"/>
+<text x="43" y="355" font-size="19" font-weight="700" text-anchor="start" fill="#232F3E">02   /   Review a proposed change</text>
+<path d="M218 422 L441 422" stroke="#364A5B" stroke-width="2.4" fill="none" marker-end="url(#arrow)"/>
+<text x="330.0" y="409" font-size="17" font-weight="400" text-anchor="middle" fill="#42596A">Compare</text>
+<path d="M528 422 L751 422" stroke="#364A5B" stroke-width="2.4" fill="none" marker-end="url(#arrow)"/>
+<text x="640.0" y="409" font-size="17" font-weight="400" text-anchor="middle" fill="#42596A">Record</text>
+<path d="M838 422 L1061 422" stroke="#364A5B" stroke-width="2.4" fill="none" marker-end="url(#arrow)"/>
+<text x="950.0" y="409" font-size="17" font-weight="400" text-anchor="middle" fill="#42596A">Review</text>
+<g data-service="doc">
+<use xlink:href="#icon-doc" x="144.0" y="391.0" width="62" height="62"/>
+<text x="175" y="479.0" font-size="21" font-weight="700" text-anchor="middle" fill="#232F3E">Isolated copy</text>
+<text x="175" y="504.0" font-size="18" font-weight="400" text-anchor="middle" fill="#42596A">Literal edit</text>
+</g>
+<g data-service="scan">
+<use xlink:href="#icon-scan" x="454.0" y="391.0" width="62" height="62"/>
+<text x="485" y="479.0" font-size="21" font-weight="700" text-anchor="middle" fill="#232F3E">AST comparison</text>
+<text x="485" y="504.0" font-size="18" font-weight="400" text-anchor="middle" fill="#42596A">Scope check</text>
+</g>
+<g data-service="log">
+<use xlink:href="#icon-log" x="764.0" y="391.0" width="62" height="62"/>
+<text x="795" y="479.0" font-size="21" font-weight="700" text-anchor="middle" fill="#232F3E">Review artifacts</text>
+<text x="795" y="504.0" font-size="18" font-weight="400" text-anchor="middle" fill="#42596A">Diff + hashes</text>
+</g>
+<g data-service="auth">
+<use xlink:href="#icon-auth" x="1074.0" y="391.0" width="62" height="62"/>
+<text x="1105" y="479.0" font-size="21" font-weight="700" text-anchor="middle" fill="#232F3E">Local reviewer</text>
+<text x="1105" y="504.0" font-size="18" font-weight="400" text-anchor="middle" fill="#42596A">Simulated identity</text>
+</g>
+<text x="32" y="595" font-size="19" font-weight="400" text-anchor="start" fill="#42596A">Unknown costs stay unknown. The original HCL remains unchanged and a local review cannot authorize an apply.</text>
+</svg>
