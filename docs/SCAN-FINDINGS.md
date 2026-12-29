@@ -1,6 +1,6 @@
 # Static scan findings
 
-Checkov 3.2.495 reports **100 passed and 20 failed checks** on the Terraform code. Nothing is suppressed: every run in GitHub Actions prints the full list. A [baseline](../security/checkov-baseline.json) then rejects any finding that is not in this document.
+Checkov 3.2.495 reports **104 passed and 16 failed checks** on the Terraform code. Nothing is suppressed: every run in GitHub Actions prints the full list. A [baseline](../security/checkov-baseline.json) then rejects any finding that is not in this document.
 
 The code was deployed to AWS only for a [short test](../VALIDATION.md#aws-test--2026-12-26). These findings must be fixed or accepted by the account owner before any real use.
 
@@ -13,12 +13,15 @@ The code was deployed to AWS only for a [short test](../VALIDATION.md#aws-test--
 | CKV_AWS_374 | 1 | Access is not limited by country. | Restrict it if your users are in known countries. |
 | CKV_AWS_145 | 1 | The dashboard bucket uses S3-managed keys, not a KMS key. | It holds only the public files of the interface. Use KMS if your policy requires it. |
 | CKV_AWS_144 | 4 | Buckets are not replicated to another Region. | Replication duplicates storage. Decide it with your recovery objectives. |
-| CKV_AWS_18 | 4 | Buckets do not record access logs. | Choose a central log bucket. |
-| CKV2_AWS_62 | 4 | Buckets do not send event notifications. | Only needed if another system must react to new files. |
+| CKV_AWS_18 | 4 | Buckets do not record access logs. | Needs one more bucket, outside this project, with its own retention. Choose a central log bucket. |
 
 Trivy reports two of these same points as HIGH: the missing firewall and the S3-managed key.
 
 Checkov cannot read two Terraform test files (`*.tftest.hcl`). They contain mock tests, not resources, and Terraform runs them separately.
+
+## Fixed on 29 December 2026
+
+**CKV2_AWS_62**, four findings: the state, financial, query and dashboard buckets send object events to EventBridge. No rule consumes them yet. The change passes the simulated tests and has not been applied in AWS.
 
 ## Fixed on 26 December 2026
 
