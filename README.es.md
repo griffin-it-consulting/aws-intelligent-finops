@@ -41,6 +41,8 @@ Los USD 146 provienen de datos de prueba. La herramienta local no lee facturas d
 
 El 26 de diciembre de 2026 desplegué por separado 6 de los 7 componentes, con datos ficticios. Se crearon 36 recursos y se borraron los 36. [Captura](assets/aws-test/01-despliegue-y-pruebas.png) · [Registro](VALIDATION.md#aws-test--2026-12-26)
 
+[Ampliación 4K](assets/aws-test-4k/01-despliegue-y-pruebas.png) · [Todas las capturas (6)](docs/DETALLES.es.md#aws-4k)
+
 **El monitor de anomalías falló**, porque la cuenta ya tenía uno. El código ahora puede reutilizarlo. Al revisar esa corrección encontré otro error: un valor vacío se tomaba como un monitor existente y no se creaba nada. Cinco pruebas simuladas cubren ambos casos. Falta confirmarlo en AWS.
 
 ## Decisiones

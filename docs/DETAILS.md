@@ -10,7 +10,7 @@
 
 26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`eb73533`](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/eb73533f5aa4aa0df5492d67f8436b4481774e4b)
 
-<p><a href="../assets/aws-test/01-despliegue-y-pruebas.png">
+<p><a href="../assets/aws-test-4k/01-despliegue-y-pruebas.png">
   <picture>
     <source media="(max-width: 700px)" srcset="../assets/evidence-mobile-en.svg">
     <img src="../assets/evidence-en.svg" width="100%" alt="Test summary · PARTIAL TEST · USD 146 simulated cost. Amazon Athena USD 146. DynamoDB USD 146. Anomaly monitor Creation failed.">
@@ -19,24 +19,39 @@
 
 [Original screenshot · 1305 × 755](https://raw.githubusercontent.com/griffin-it-consulting/aws-intelligent-finops/main/assets/aws-test/01-despliegue-y-pruebas.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-intelligent-finops) · [Validation record](../VALIDATION.md#aws-test--2026-12-26)
 
+<a id="aws-4k"></a>
+
+### AWS screenshots in 4K
+
+Enlarged to 3840 pixels wide using Lanczos interpolation. The original proportions and full frame are preserved. No generative AI was used. For source verification, use the original PNG.
+
+| Screenshot | Original PNG | 4K enlargement |
+| --- | --- | --- |
+| Cost query and monitor error | [1305 × 755](../assets/aws-test/01-despliegue-y-pruebas.png) | [3840 × 2222](../assets/aws-test-4k/01-despliegue-y-pruebas.png) |
+| CloudFront dashboard with synthetic data | [1305 × 755](../assets/aws-test/02-panel-en-cloudfront.png) | [3840 × 2222](../assets/aws-test-4k/02-panel-en-cloudfront.png) |
+| Buckets | [1305 × 755](../assets/aws-test/03-buckets.png) | [3840 × 2222](../assets/aws-test-4k/03-buckets.png) |
+| Sample analysis in DynamoDB | [1305 × 755](../assets/aws-test/04-datos-dynamodb.png) | [3840 × 2222](../assets/aws-test-4k/04-datos-dynamodb.png) |
+| CloudFront distribution | [1305 × 755](../assets/aws-test/05-cloudfront.png) | [3840 × 2222](../assets/aws-test-4k/05-cloudfront.png) |
+| Resource cleanup and final checks | [1305 × 755](../assets/aws-test/06-eliminado-y-comprobado.png) | [3840 × 2222](../assets/aws-test-4k/06-eliminado-y-comprobado.png) |
+
 <details>
 <summary><b>View all 6 original screenshots</b></summary>
 
 **01 · Cost query and monitor error**
 
-[![CloudShell shows 146 in Athena and DynamoDB and an error creating the anomaly monitor.](../assets/aws-test/01-despliegue-y-pruebas.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-intelligent-finops/main/assets/aws-test/01-despliegue-y-pruebas.png)
+[![CloudShell shows 146 in Athena and DynamoDB and an error creating the anomaly monitor.](../assets/aws-test/01-despliegue-y-pruebas.png)](../assets/aws-test-4k/01-despliegue-y-pruebas.png)
 
 [PNG · 1305 × 755](../assets/aws-test/01-despliegue-y-pruebas.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-intelligent-finops)
 
 **02 · CloudFront dashboard with synthetic data**
 
-[![CloudFront dashboard with synthetic data](../assets/aws-test/02-panel-en-cloudfront.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-intelligent-finops/main/assets/aws-test/02-panel-en-cloudfront.png)
+[![CloudFront dashboard with synthetic data](../assets/aws-test/02-panel-en-cloudfront.png)](../assets/aws-test-4k/02-panel-en-cloudfront.png)
 
 [PNG · 1305 × 755](../assets/aws-test/02-panel-en-cloudfront.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-intelligent-finops/2)
 
 **03 · Sample analysis in DynamoDB**
 
-[![Sample analysis in DynamoDB](../assets/aws-test/04-datos-dynamodb.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-intelligent-finops/main/assets/aws-test/04-datos-dynamodb.png)
+[![Sample analysis in DynamoDB](../assets/aws-test/04-datos-dynamodb.png)](../assets/aws-test-4k/04-datos-dynamodb.png)
 
 [PNG · 1305 × 755](../assets/aws-test/04-datos-dynamodb.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-intelligent-finops/3)
 
