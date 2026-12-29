@@ -29,26 +29,11 @@ Open `http://127.0.0.1:8790`. It needs no AWS account. [On Windows](docs/DETAILS
 
 ## Two parts that are not joined yet
 
-```mermaid
-flowchart LR
-    subgraph L[Local tool, works today]
-        T["Terraform code"] --> A["Python<br/>analysis"] --> R["Report and<br/>proposal"]
-        A2["Human reviewer"] --> R
-    end
-    subgraph W[AWS infrastructure, tested piece by piece]
-        S[("S3")] --> AT["Athena"]
-        DY[("DynamoDB")]
-        Q["SQS"]
-        CF["Dashboard on<br/>CloudFront"]
-    end
-    R -.-> DY
-    CUR["Real AWS bill"] -.-> S
-    M["Anomaly<br/>monitor"] -.-> N["Alerts"]
-    classDef pending stroke-dasharray: 5 5
-    class CUR,M,N pending
-```
+![The local estimator and cloud tests are independent. Athena queried synthetic data, CloudFront served private S3 content and the queue alarm was configured separately.](assets/architecture-en.svg)
 
-Dashed items have not been tested in AWS.
+The USD 146 result comes from sample data. The local tool does not read AWS bills or publish changes to the dashboard.
+
+[Open full size](assets/architecture-en.svg) · [Detailed views](architecture/diagrams/local-flow.svg) · [Implementation](terraform/README.md) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 
 <a id="tested-in-aws"></a>
 

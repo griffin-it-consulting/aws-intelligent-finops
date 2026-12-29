@@ -29,26 +29,11 @@ Abre `http://127.0.0.1:8790`. No necesita cuenta de AWS. [En Windows](docs/DETAL
 
 ## Dos partes que aún no están unidas
 
-```mermaid
-flowchart LR
-    subgraph L[Herramienta local, funciona]
-        T["Código<br/>Terraform"] --> A["Análisis en<br/>Python"] --> R["Informe y<br/>propuesta"]
-        A2["Persona que<br/>revisa"] --> R
-    end
-    subgraph W[Infraestructura AWS, probada por piezas]
-        S[("S3")] --> AT["Athena"]
-        DY[("DynamoDB")]
-        Q["SQS"]
-        CF["Panel en<br/>CloudFront"]
-    end
-    R -.-> DY
-    CUR["Factura real<br/>de AWS"] -.-> S
-    M["Monitor de<br/>anomalías"] -.-> N["Avisos"]
-    classDef pendiente stroke-dasharray: 5 5
-    class CUR,M,N pendiente
-```
+![El estimador local y las pruebas en AWS son independientes. Athena consultó datos ficticios, CloudFront sirvió contenido de S3 y la alarma de cola se configuró por separado.](assets/architecture-es.svg)
 
-Lo punteado no se ha probado en AWS.
+Los USD 146 provienen de datos de prueba. La herramienta local no lee facturas de AWS ni publica cambios en el panel.
+
+[Ampliar diagrama](assets/architecture-es.svg) · [Detalle técnico](architecture/diagrams/local-flow.svg) · [Implementación](terraform/README.md) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 
 <a id="probada-en-aws"></a>
 

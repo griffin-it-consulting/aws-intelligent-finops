@@ -88,7 +88,7 @@ These checks deploy no resources. The CloudShell screenshot records a separate t
 
 ## Architecture
 
-![Cost query · synthetic data. Amazon S3 → Amazon Athena → Result. Test dashboard · separate distribution. Browser → CloudFront → Private S3.](../assets/architecture-en.svg)
+![The local estimator and cloud tests are independent. Athena queried synthetic data, CloudFront served private S3 content and the queue alarm was configured separately.](../assets/architecture-en.svg)
 
 **What does the amount represent?** The USD 146 came from synthetic data. The query and dashboard were tested separately. Component 04 did not complete the anomaly monitor deployment.
 
