@@ -10,7 +10,7 @@
 
 26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`eb73533`](https://github.com/griffin-it-consulting/aws-intelligent-finops/commit/eb73533f5aa4aa0df5492d67f8436b4481774e4b)
 
-<p><a href="../assets/aws-test/01-despliegue-y-pruebas.png">
+<p><a href="../assets/aws-test-4k/01-despliegue-y-pruebas.png">
   <picture>
     <source media="(max-width: 700px)" srcset="../assets/evidence-mobile-es.svg">
     <img src="../assets/evidence-es.svg" width="100%" alt="Resumen de la prueba · PRUEBA PARCIAL · 146 USD importe simulado. Amazon Athena 146 USD. DynamoDB 146 USD. Monitor de anomalías Error al crear.">
@@ -19,24 +19,39 @@
 
 [Captura original · 1305 × 755](https://raw.githubusercontent.com/griffin-it-consulting/aws-intelligent-finops/main/assets/aws-test/01-despliegue-y-pruebas.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-intelligent-finops) · [Registro de validación](../VALIDATION.md#aws-test--2026-12-26)
 
+<a id="aws-4k"></a>
+
+### Capturas de AWS en 4K
+
+Las ampliaciones tienen 3840 píxeles de ancho y conservan la proporción y el encuadre mediante interpolación Lanczos, sin IA generativa. Para verificar el contenido, consulta el PNG original.
+
+| Captura | PNG original | Ampliación 4K |
+| --- | --- | --- |
+| Consulta de costos y error del monitor | [1305 × 755](../assets/aws-test/01-despliegue-y-pruebas.png) | [3840 × 2222](../assets/aws-test-4k/01-despliegue-y-pruebas.png) |
+| Panel de CloudFront con datos ficticios | [1305 × 755](../assets/aws-test/02-panel-en-cloudfront.png) | [3840 × 2222](../assets/aws-test-4k/02-panel-en-cloudfront.png) |
+| Buckets | [1305 × 755](../assets/aws-test/03-buckets.png) | [3840 × 2222](../assets/aws-test-4k/03-buckets.png) |
+| Análisis de prueba en DynamoDB | [1305 × 755](../assets/aws-test/04-datos-dynamodb.png) | [3840 × 2222](../assets/aws-test-4k/04-datos-dynamodb.png) |
+| Distribución de CloudFront | [1305 × 755](../assets/aws-test/05-cloudfront.png) | [3840 × 2222](../assets/aws-test-4k/05-cloudfront.png) |
+| Retiro de recursos y comprobaciones finales | [1305 × 755](../assets/aws-test/06-eliminado-y-comprobado.png) | [3840 × 2222](../assets/aws-test-4k/06-eliminado-y-comprobado.png) |
+
 <details>
 <summary><b>Ver las 6 capturas originales</b></summary>
 
 **01 · Consulta de costos y error del monitor**
 
-[![CloudShell muestra el resultado 146 de Athena y DynamoDB y el error al crear el monitor de anomalías.](../assets/aws-test/01-despliegue-y-pruebas.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-intelligent-finops/main/assets/aws-test/01-despliegue-y-pruebas.png)
+[![CloudShell muestra el resultado 146 de Athena y DynamoDB y el error al crear el monitor de anomalías.](../assets/aws-test/01-despliegue-y-pruebas.png)](../assets/aws-test-4k/01-despliegue-y-pruebas.png)
 
 [PNG · 1305 × 755](../assets/aws-test/01-despliegue-y-pruebas.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-intelligent-finops)
 
 **02 · Panel de CloudFront con datos ficticios**
 
-[![Panel de CloudFront con datos ficticios](../assets/aws-test/02-panel-en-cloudfront.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-intelligent-finops/main/assets/aws-test/02-panel-en-cloudfront.png)
+[![Panel de CloudFront con datos ficticios](../assets/aws-test/02-panel-en-cloudfront.png)](../assets/aws-test-4k/02-panel-en-cloudfront.png)
 
 [PNG · 1305 × 755](../assets/aws-test/02-panel-en-cloudfront.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-intelligent-finops/2)
 
 **03 · Análisis de prueba en DynamoDB**
 
-[![Análisis de prueba en DynamoDB](../assets/aws-test/04-datos-dynamodb.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-intelligent-finops/main/assets/aws-test/04-datos-dynamodb.png)
+[![Análisis de prueba en DynamoDB](../assets/aws-test/04-datos-dynamodb.png)](../assets/aws-test-4k/04-datos-dynamodb.png)
 
 [PNG · 1305 × 755](../assets/aws-test/04-datos-dynamodb.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-intelligent-finops/3)
 

@@ -41,6 +41,8 @@ The USD 146 result comes from sample data. The local tool does not read AWS bill
 
 On December 26, 2026 I deployed 6 of the 7 components separately, with fictitious data. 36 resources were created and all 36 were deleted. [Screenshot](assets/aws-test/01-despliegue-y-pruebas.png) · [Record](VALIDATION.md#aws-test--2026-12-26)
 
+[4K enlargement](assets/aws-test-4k/01-despliegue-y-pruebas.png) · [All screenshots (6)](docs/DETAILS.md#aws-4k)
+
 **The anomaly monitor failed**, because the account already had one. The code can now reuse it. While reviewing that fix I found another error: an empty value was taken as an existing monitor, so nothing was created. Five simulated tests cover both cases. It still has to be confirmed in AWS.
 
 ## Decisions
