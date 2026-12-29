@@ -32,18 +32,18 @@ Open `http://127.0.0.1:8790`. It needs no AWS account. [On Windows](docs/DETAILS
 ```mermaid
 flowchart LR
     subgraph L[Local tool, works today]
-        T[Terraform code] --> A[Python analysis] --> R[Report and proposal]
-        A2[Human reviewer] --> R
+        T["Terraform code"] --> A["Python<br/>analysis"] --> R["Report and<br/>proposal"]
+        A2["Human reviewer"] --> R
     end
     subgraph W[AWS infrastructure, tested piece by piece]
-        S[(S3)] --> AT[Athena]
-        DY[(DynamoDB)]
-        Q[SQS]
-        CF[Dashboard on CloudFront]
+        S[("S3")] --> AT["Athena"]
+        DY[("DynamoDB")]
+        Q["SQS"]
+        CF["Dashboard on<br/>CloudFront"]
     end
     R -.-> DY
-    CUR[Real AWS bill] -.-> S
-    M[Anomaly monitor] -.-> N[Alerts]
+    CUR["Real AWS bill"] -.-> S
+    M["Anomaly<br/>monitor"] -.-> N["Alerts"]
     classDef pending stroke-dasharray: 5 5
     class CUR,M,N pending
 ```
