@@ -13,7 +13,6 @@
         {
           "resource": "aws_s3_bucket.frontend",
           "check_ids": [
-            "CKV2_AWS_62",
             "CKV_AWS_144",
             "CKV_AWS_145",
             "CKV_AWS_18"
@@ -22,7 +21,6 @@
         {
           "resource": "module.financial.aws_s3_bucket.this",
           "check_ids": [
-            "CKV2_AWS_62",
             "CKV_AWS_144",
             "CKV_AWS_18"
           ]
@@ -30,7 +28,6 @@
         {
           "resource": "module.results.aws_s3_bucket.this",
           "check_ids": [
-            "CKV2_AWS_62",
             "CKV_AWS_144",
             "CKV_AWS_18"
           ]
@@ -38,7 +35,6 @@
         {
           "resource": "module.state.aws_s3_bucket.this",
           "check_ids": [
-            "CKV2_AWS_62",
             "CKV_AWS_144",
             "CKV_AWS_18"
           ]

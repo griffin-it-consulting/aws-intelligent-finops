@@ -24,6 +24,14 @@ AWS rejected component 04, cost anomalies, because the account already had a mon
 
 Customer-managed KMS keys stayed scheduled for deletion for seven days, the minimum AWS allows. The cost of the test was not measured. [Screenshots](README.md#tested-in-aws)
 
+## Local checks — 2026-12-29
+
+**The anomaly monitor correction was reviewed and had one more defect.** The variable said "leave it empty to create one", but an empty text was treated as an existing monitor: Terraform created nothing and returned an empty ARN. Now a blank value creates the monitor, and an incomplete ARN or one from another account is rejected before calling AWS. Five simulated tests cover these cases.
+
+Still to verify in AWS: reuse in an account that already has a monitor, and creation in one that does not.
+
+Checkov 3.2.495 now reports 104 passed and 16 failed checks, all [documented](docs/SCAN-FINDINGS.md). The 47 Python tests and 11 Terraform tests with a simulated provider passed on Windows.
+
 ## Local checks — 2026-12-26
 
 After fixing six findings, Checkov 3.2.495 reported 100 passed and 20 failed checks, all [documented](docs/SCAN-FINDINGS.md). The seven Terraform mock plans passed on Windows, now with checks for the new key policies and the dashboard retention rule. These checks applied nothing to an AWS account.
