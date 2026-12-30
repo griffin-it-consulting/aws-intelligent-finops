@@ -39,9 +39,28 @@ The USD 146 result comes from sample data. The local tool does not read AWS bill
 
 ## Tested in AWS
 
-On December 26, 2026 I deployed 6 of the 7 components separately, with fictitious data. 36 resources were created and all 36 were deleted. [Screenshot](assets/aws-test/01-despliegue-y-pruebas.png) · [Record](VALIDATION.md#aws-test--2026-12-26)
+On December 26, 2026 I deployed 6 of the 7 components separately, with fictitious data. 36 resources were created and all 36 were deleted. [Record](VALIDATION.md#aws-test--2026-12-26)
 
-[4K enlargement](assets/aws-test-4k/01-despliegue-y-pruebas.png) · [All screenshots (6)](docs/DETAILS.md#aws-4k)
+[![AWS cost reconciliation](assets/evidence-1920/01-despliegue-y-pruebas.png)](assets/evidence-full-hd/01-despliegue-y-pruebas.png)
+
+[Full HD · 1920 × 1080](assets/evidence-full-hd/01-despliegue-y-pruebas.png) · [No margins](assets/evidence-1920/01-despliegue-y-pruebas.png) · [Original](assets/aws-test/01-despliegue-y-pruebas.png) · [4K](assets/aws-test-4k/01-despliegue-y-pruebas.png)
+
+<details>
+<summary>View all 5 screenshots and resolutions</summary>
+
+The enlargements preserve the original content. The Full HD version adds margins to avoid cropping.
+
+| Screenshot | Full HD | No margins | Original | 4K |
+| --- | --- | --- | --- | --- |
+| 01 · AWS cost reconciliation | [Full HD](assets/evidence-full-hd/01-despliegue-y-pruebas.png) | [1920 × 1111](assets/evidence-1920/01-despliegue-y-pruebas.png) | [Original](assets/aws-test/01-despliegue-y-pruebas.png) | [4K](assets/aws-test-4k/01-despliegue-y-pruebas.png) |
+| 02 · Amount stored in DynamoDB | [Full HD](assets/evidence-full-hd/04-datos-dynamodb.png) | [1920 × 1111](assets/evidence-1920/04-datos-dynamodb.png) | [Original](assets/aws-test/04-datos-dynamodb.png) | [4K](assets/aws-test-4k/04-datos-dynamodb.png) |
+| 03 · S3 storage | [Full HD](assets/evidence-full-hd/03-buckets.png) | [1920 × 1111](assets/evidence-1920/03-buckets.png) | [Original](assets/aws-test/03-buckets.png) | [4K](assets/aws-test-4k/03-buckets.png) |
+| 04 · CloudFront distribution | [Full HD](assets/evidence-full-hd/05-cloudfront.png) | [1920 × 1111](assets/evidence-1920/05-cloudfront.png) | [Original](assets/aws-test/05-cloudfront.png) | [4K](assets/aws-test-4k/05-cloudfront.png) |
+| 05 · Resource cleanup | [Full HD](assets/evidence-full-hd/06-eliminado-y-comprobado.png) | [1920 × 1111](assets/evidence-1920/06-eliminado-y-comprobado.png) | [Original](assets/aws-test/06-eliminado-y-comprobado.png) | [4K](assets/aws-test-4k/06-eliminado-y-comprobado.png) |
+
+[Test archive](docs/DETAILS.md#aws-4k)
+
+</details>
 
 **The anomaly monitor failed**, because the account already had one. The code can now reuse it. While reviewing that fix I found another error: an empty value was taken as an existing monitor, so nothing was created. Five simulated tests cover both cases. It still has to be confirmed in AWS.
 
