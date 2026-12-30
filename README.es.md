@@ -39,9 +39,28 @@ Los USD 146 provienen de datos de prueba. La herramienta local no lee facturas d
 
 ## Probada en AWS
 
-El 26 de diciembre de 2026 desplegué por separado 6 de los 7 componentes, con datos ficticios. Se crearon 36 recursos y se borraron los 36. [Captura](assets/aws-test/01-despliegue-y-pruebas.png) · [Registro](VALIDATION.md#aws-test--2026-12-26)
+El 26 de diciembre de 2026 desplegué por separado 6 de los 7 componentes, con datos ficticios. Se crearon 36 recursos y se borraron los 36. [Registro](VALIDATION.md#aws-test--2026-12-26)
 
-[Ampliación 4K](assets/aws-test-4k/01-despliegue-y-pruebas.png) · [Todas las capturas (6)](docs/DETALLES.es.md#aws-4k)
+[![Conciliación de costos en AWS](assets/evidence-1920/01-despliegue-y-pruebas.png)](assets/evidence-full-hd/01-despliegue-y-pruebas.png)
+
+[Full HD · 1920 × 1080](assets/evidence-full-hd/01-despliegue-y-pruebas.png) · [Sin márgenes](assets/evidence-1920/01-despliegue-y-pruebas.png) · [Original](assets/aws-test/01-despliegue-y-pruebas.png) · [4K](assets/aws-test-4k/01-despliegue-y-pruebas.png)
+
+<details>
+<summary>Ver las 5 capturas y sus resoluciones</summary>
+
+Las ampliaciones conservan el contenido original. La versión Full HD añade márgenes para evitar recortes.
+
+| Captura | Full HD | Sin márgenes | Original | 4K |
+| --- | --- | --- | --- | --- |
+| 01 · Conciliación de costos en AWS | [Full HD](assets/evidence-full-hd/01-despliegue-y-pruebas.png) | [1920 × 1111](assets/evidence-1920/01-despliegue-y-pruebas.png) | [Original](assets/aws-test/01-despliegue-y-pruebas.png) | [4K](assets/aws-test-4k/01-despliegue-y-pruebas.png) |
+| 02 · Importe guardado en DynamoDB | [Full HD](assets/evidence-full-hd/04-datos-dynamodb.png) | [1920 × 1111](assets/evidence-1920/04-datos-dynamodb.png) | [Original](assets/aws-test/04-datos-dynamodb.png) | [4K](assets/aws-test-4k/04-datos-dynamodb.png) |
+| 03 · Almacenamiento en S3 | [Full HD](assets/evidence-full-hd/03-buckets.png) | [1920 × 1111](assets/evidence-1920/03-buckets.png) | [Original](assets/aws-test/03-buckets.png) | [4K](assets/aws-test-4k/03-buckets.png) |
+| 04 · Distribución de CloudFront | [Full HD](assets/evidence-full-hd/05-cloudfront.png) | [1920 × 1111](assets/evidence-1920/05-cloudfront.png) | [Original](assets/aws-test/05-cloudfront.png) | [4K](assets/aws-test-4k/05-cloudfront.png) |
+| 05 · Eliminación de recursos | [Full HD](assets/evidence-full-hd/06-eliminado-y-comprobado.png) | [1920 × 1111](assets/evidence-1920/06-eliminado-y-comprobado.png) | [Original](assets/aws-test/06-eliminado-y-comprobado.png) | [4K](assets/aws-test-4k/06-eliminado-y-comprobado.png) |
+
+[Archivo de pruebas](docs/DETALLES.es.md#aws-4k)
+
+</details>
 
 **El monitor de anomalías falló**, porque la cuenta ya tenía uno. El código ahora puede reutilizarlo. Al revisar esa corrección encontré otro error: un valor vacío se tomaba como un monitor existente y no se creaba nada. Cinco pruebas simuladas cubren ambos casos. Falta confirmarlo en AWS.
 
