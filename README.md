@@ -1,4 +1,4 @@
-<img src="assets/banner.png" alt="Terraform cost review before you apply. Emanuel G. Michea, Cloud Engineer" width="100%">
+<img src="assets/banner.png" alt="Griffin IT Consulting™ · AWS SERIES 06 / 07 · Intelligent FinOps · Terraform costs · Partial AWS test · Emanuel G. Michea" width="100%">
 
 # Terraform cost review before you apply
 

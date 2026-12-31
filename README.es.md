@@ -1,4 +1,4 @@
-<img src="assets/banner.es.png" alt="Costos de Terraform antes de aplicar. Emanuel G. Michea, Cloud Engineer" width="100%">
+<img src="assets/banner.es.png" alt="Griffin IT Consulting™ · SERIE AWS 06 / 07 · Intelligent FinOps · Costos de Terraform · Prueba parcial en AWS · Emanuel G. Michea" width="100%">
 
 # Revisión de costos de Terraform antes de aplicar
 
