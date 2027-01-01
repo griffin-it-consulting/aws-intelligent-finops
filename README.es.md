@@ -31,7 +31,9 @@ Abre `http://127.0.0.1:8790`. No necesita cuenta de AWS. [En Windows](docs/DETAL
 
 ![El estimador local y las pruebas en AWS son independientes. Athena consultó datos ficticios, CloudFront sirvió contenido de S3 y la alarma de cola se configuró por separado.](assets/architecture-es.svg)
 
-Los USD 146 provienen de datos de prueba. La herramienta local no lee facturas de AWS ni publica cambios en el panel.
+**Conciliación de costos.** El estimador local evalúa cambios de Terraform antes del despliegue. Los componentes de AWS se probaron por separado. Athena y DynamoDB coincidieron en USD 146 con los mismos datos sintéticos. Falta conectar el estimador a la exportación de facturación y al panel.
+
+**Cuándo aprobar un cambio.** [Conciliar los costos](FINANCIAL-METHODOLOGY.md) con el mismo período, moneda y base de cálculo. Descontar de la reducción prevista los costos operativos adicionales. Si faltan datos de consumo o precios, dejar la recomendación pendiente hasta poder cuantificar el impacto.
 
 [Ampliar diagrama](assets/architecture-es.svg) · [Detalle técnico](architecture/diagrams/local-flow.svg) · [Implementación](terraform/README.md) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 

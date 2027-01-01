@@ -31,7 +31,9 @@ Open `http://127.0.0.1:8790`. It needs no AWS account. [On Windows](docs/DETAILS
 
 ![The local estimator and cloud tests are independent. Athena queried synthetic data, CloudFront served private S3 content and the queue alarm was configured separately.](assets/architecture-en.svg)
 
-The USD 146 result comes from sample data. The local tool does not read AWS bills or publish changes to the dashboard.
+**Cost reconciliation.** The local estimator evaluates Terraform changes before deployment. The AWS components were tested separately. Athena and DynamoDB agreed on USD 146 for the same synthetic dataset. The estimator has yet to read a billing export or update the dashboard.
+
+**When to approve a change.** [Reconcile costs](FINANCIAL-METHODOLOGY.md) for the same period, currency and cost basis. Deduct additional operating costs from the projected reduction. If usage or pricing is missing, leave the recommendation pending until the team can quantify the impact.
 
 [Open full size](assets/architecture-en.svg) · [Detailed views](architecture/diagrams/local-flow.svg) · [Implementation](terraform/README.md) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 
